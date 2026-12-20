@@ -62,16 +62,21 @@ class ChatBackend:
     kind = "chat"
 
     def __init__(self, model: str, api_key: str | None = None, max_tokens: int = 2048, extra_body: dict | None = None):
+        import httpx
         from openai import OpenAI
 
         self.model = model
         self.max_tokens = max_tokens
         self.extra_body = extra_body or {}
+        # Explicit httpx client: the SDK's default client fails TLS verification
+        # under the sandbox proxy (SSLCertVerificationError), plain httpx works.
+        self._http = httpx.Client(timeout=180)
         self.client = OpenAI(
             base_url=FIREWORKS_BASE_URL,
             api_key=api_key or os.environ.get("NEXUS_API_KEY") or os.environ["FIREWORKS_API_KEY"],
             timeout=180,
             max_retries=4,
+            http_client=self._http,
         )
 
     def complete(self, messages: list[dict], temperature: float = 0.0) -> tuple[dict, Usage]:

@@ -1,0 +1,16 @@
+2026-12-20 14:23:45,215 INFO training.recipes.sft_loop Learning rate: peak=0.0001; scheduler={'warmup_steps': 0, 'warmup_ratio': None, 'type': 'constant'}
+2026-12-20 14:23:45,706 INFO fireworks.training.sdk._wire.negotiation Training session endpoint uses Training API v2: the trainer answered a v2 call
+2026-12-20 14:23:45,707 INFO fireworks.training.sdk._core.lib.public_interfaces.service_client ServiceClient initialized for session ts-791cda304ecb47069a670dc67da35c82
+2026-12-20 14:23:46,256 INFO fireworks.training.sdk._wire.negotiation Serverless training model uses Training API v2: the trainer answered a v2 call
+2026-12-20 14:23:52,809 INFO fireworks.training.sdk.client Created model run-cecf96ea92a048c1a5db1f5582de4425:train:0 (lora_rank=16, training_tier=free)
+2026-12-20 14:23:52,809 WARNING fireworks.training.sdk.client Free tier run: lower rate limits and slower than paid; it can wait behind paid work. Use training_tier='paid' for a faster run.
+2026-12-20 14:23:53,045 INFO fireworks.training.sdk._rest_client Auto-resolved account ID: kunalb123
+2026-12-20 14:23:53,046 INFO fireworks.training.sdk.client FiretitanTrainingClient session_id: 28264067
+2026-12-20 14:23:53,173 INFO fireworks.training.sdk._rest_client Auto-resolved account ID: kunalb123
+2026-12-20 14:23:53,173 INFO training.utils.serverless Serverless training session ts-791cda304ecb47069a670dc67da35c82, run run-cecf96ea92a048c1a5db1f5582de4425. To continue from one of this run's checkpoints in a new process, pass init_from_checkpoint='kunalb123/run-cecf96ea92a048c1a5db1f5582de4425/<checkpoint>' with the same log_path.
+2026-12-20 14:23:55,191 INFO training.utils.resource_autosizing Auto-selected 4 render workers: cpu=11 (quota=0 affinity=0 host=11) max=16 tasks=798 cgroup=0.0/0.0 GiB host_available=0.0/0.0 GiB base=8.0 GiB reserve=8.0 GiB per_worker=10.0 GiB
+2026-12-20 14:23:55,192 INFO training.recipes.sft_loop Dataset: 798 examples from /Users/kunalbhandarkar/projects/fireworks-hackathon/data/sft_train.jsonl (renderer=glm53_flash, train_on_what=all_assistant_messages, workers=4, seed=0) -> ~100 batches/epoch x 3 epochs
+2026-12-20 14:23:57,543 INFO training.utils.checkpoints Starting at step 0 from base model (no checkpoint)
+2026-12-20 14:23:57,711 INFO training.utils.checkpoints Periodic checkpoints: each epoch end and at least every 30.0 minutes
+2026-12-20 14:23:57,711 INFO training.utils.checkpoints Checkpoint plan: resumable + promotable at epoch ends and every 50 steps
+2026-12-20 14:23:57,711 INFO training.utils.checkpoints Final checkpoint: resumable + promotable; promotion: disabled (no output_model_id)

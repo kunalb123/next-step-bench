@@ -1,0 +1,89 @@
+{
+ "attempts": 94,
+ "items": 33,
+ "moments": {
+  "items": 33,
+  "pass_rate": 0.9043,
+  "per_kind": {
+   "next_place": {
+    "n": 19,
+    "pass_rate": 1.0
+   },
+   "no_tool": {
+    "n": 18,
+    "pass_rate": 1.0
+   },
+   "right_place": {
+    "n": 23,
+    "pass_rate": 1.0
+   },
+   "stop": {
+    "n": 18,
+    "pass_rate": 0.5
+   },
+   "take_fact": {
+    "n": 16,
+    "pass_rate": 1.0
+   }
+  }
+ },
+ "tasks": {
+  "items": 0,
+  "mean_score": null,
+  "full_pass_rate": null,
+  "per_check_pass_rate": {},
+  "per_template": {}
+ },
+ "per_try": {
+  "try0": {
+   "moment_pass_rate": 0.9032,
+   "task_mean_score": null,
+   "combined": 0.9032
+  },
+  "try1": {
+   "moment_pass_rate": 0.9062,
+   "task_mean_score": null,
+   "combined": 0.9062
+  },
+  "try2": {
+   "moment_pass_rate": 0.9032,
+   "task_mean_score": null,
+   "combined": 0.9032
+  }
+ },
+ "spread": {
+  "moment_mean_within_item_range": 0.0,
+  "task_mean_within_item_range": null
+ },
+ "across_tries": {
+  "moment_pass_rate": {
+   "mean": 0.9042,
+   "min": 0.9032,
+   "max": 0.9062,
+   "range": 0.003
+  },
+  "combined": {
+   "mean": 0.9042,
+   "min": 0.9032,
+   "max": 0.9062,
+   "range": 0.003
+  }
+ },
+ "run": {
+  "label": "ceiling_glm53",
+  "backend": "chat",
+  "model": "accounts/fireworks/models/glm-5p3",
+  "tries": 3,
+  "temperature": 0.7,
+  "max_tokens": 2048,
+  "checked_hint": false,
+  "locked_sha256": "ec83fba94500bf1cb530441d852b719cb4313cb25b59f3b568e583a5f0624c61",
+  "usage": {
+   "prompt_tokens": 0,
+   "cached_tokens": 0,
+   "completion_tokens": 0,
+   "calls": 0,
+   "cost_usd": 0.0
+  }
+ }
+}

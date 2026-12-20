@@ -1,0 +1,4 @@
+{"t": "2026-12-20T22:23:45+00:00", "elapsed_s": 0.0, "event": "run_started", "method": "sft", "base_model": "accounts/fireworks/models/glm-5p3-flash", "run_id": "sft_free_02", "stop_hint": "Ctrl-C stops the run. To continue, rerun with the same --log-path and --init-from-checkpoint.", "page_url": "file:///Users/kunalbhandarkar/projects/fireworks-hackathon/runs/train/sft_free_02/run.html"}
+{"t": "2026-12-20T22:23:45+00:00", "elapsed_s": 0.1, "event": "session_starting", "base_model": "accounts/fireworks/models/glm-5p3-flash"}
+{"t": "2026-12-20T22:23:53+00:00", "elapsed_s": 8.1, "event": "session_started", "session": "accounts/kunalb123/trainingSessions/ts-791cda304ecb47069a670dc67da35c82", "run": "run-cecf96ea92a048c1a5db1f5582de4425"}
+{"t": "2026-12-20T22:23:57+00:00", "elapsed_s": 12.6, "event": "training_started", "step": 1, "total_steps": 300}

@@ -14,3 +14,5 @@
 2026-12-20 14:07:40,988 INFO training.utils.checkpoints Periodic checkpoints: each epoch end and at least every 30.0 minutes
 2026-12-20 14:07:40,988 INFO training.utils.checkpoints Checkpoint plan: resumable + promotable at epoch ends and every 50 steps
 2026-12-20 14:07:40,988 INFO training.utils.checkpoints Final checkpoint: resumable + promotable; promotion: disabled (no output_model_id)
+2026-12-20 14:12:19,050 WARNING training.recipes.sft_loop Received SIGTERM — raising SystemExit for cleanup
+2026-12-20 14:12:19,074 WARNING training.recipes.sft_loop pipeline drain: DataLoader worker (pid 15379) is killed by signal: Terminated: 15. 

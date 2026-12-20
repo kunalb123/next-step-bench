@@ -1,0 +1,142 @@
+{
+ "attempts": 195,
+ "items": 65,
+ "moments": {
+  "items": 50,
+  "pass_rate": 0.9,
+  "per_kind": {
+   "next_place": {
+    "n": 30,
+    "pass_rate": 0.9333
+   },
+   "no_tool": {
+    "n": 30,
+    "pass_rate": 1.0
+   },
+   "right_place": {
+    "n": 30,
+    "pass_rate": 1.0
+   },
+   "stop": {
+    "n": 30,
+    "pass_rate": 0.5667
+   },
+   "take_fact": {
+    "n": 30,
+    "pass_rate": 1.0
+   }
+  }
+ },
+ "tasks": {
+  "items": 15,
+  "mean_score": 0.8978,
+  "full_pass_rate": 0.6667,
+  "per_check_pass_rate": {
+   "outcome": 1.0,
+   "coverage": 0.8222,
+   "order": 0.8444,
+   "efficiency": 0.8444,
+   "stopping": 0.9778
+  },
+  "per_template": {
+   "conference_vs_offsite": {
+    "n": 6,
+    "mean_score": 1.0
+   },
+   "inbox_to_ticket": {
+    "n": 6,
+    "mean_score": 0.6
+   },
+   "late_order_event": {
+    "n": 6,
+    "mean_score": 0.8333
+   },
+   "oncall_handoff": {
+    "n": 3,
+    "mean_score": 1.0
+   },
+   "order_status_email": {
+    "n": 3,
+    "mean_score": 1.0
+   },
+   "outage_tickets_oncall": {
+    "n": 6,
+    "mean_score": 1.0
+   },
+   "policy_quote": {
+    "n": 3,
+    "mean_score": 1.0
+   },
+   "refund_followup": {
+    "n": 3,
+    "mean_score": 1.0
+   },
+   "renewal_reminder": {
+    "n": 6,
+    "mean_score": 0.9
+   },
+   "ticket_triage": {
+    "n": 3,
+    "mean_score": 0.8
+   }
+  }
+ },
+ "per_try": {
+  "try0": {
+   "moment_pass_rate": 0.88,
+   "task_mean_score": 0.88,
+   "combined": 0.88
+  },
+  "try1": {
+   "moment_pass_rate": 0.9,
+   "task_mean_score": 0.8933,
+   "combined": 0.8985
+  },
+  "try2": {
+   "moment_pass_rate": 0.92,
+   "task_mean_score": 0.92,
+   "combined": 0.92
+  }
+ },
+ "spread": {
+  "moment_mean_within_item_range": 0.04,
+  "task_mean_within_item_range": 0.0667
+ },
+ "across_tries": {
+  "moment_pass_rate": {
+   "mean": 0.9,
+   "min": 0.88,
+   "max": 0.92,
+   "range": 0.04
+  },
+  "task_mean_score": {
+   "mean": 0.8978,
+   "min": 0.88,
+   "max": 0.92,
+   "range": 0.04
+  },
+  "combined": {
+   "mean": 0.8995,
+   "min": 0.88,
+   "max": 0.92,
+   "range": 0.04
+  }
+ },
+ "run": {
+  "label": "untrained_flash_hint",
+  "backend": "chat",
+  "model": "accounts/fireworks/models/glm-5p3-flash",
+  "tries": 3,
+  "temperature": 0.7,
+  "max_tokens": 2048,
+  "checked_hint": true,
+  "locked_sha256": "ec83fba94500bf1cb530441d852b719cb4313cb25b59f3b568e583a5f0624c61",
+  "usage": {
+   "prompt_tokens": 599227,
+   "cached_tokens": 513408,
+   "completion_tokens": 17471,
+   "calls": 326,
+   "cost_usd": 0.037009
+  }
+ }
+}
