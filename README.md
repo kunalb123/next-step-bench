@@ -83,7 +83,7 @@ Scoring regexes (NOT_FOUND phrases for stop moments, negation handling for T2/T3
 
 ```bash
 git clone git@github.com:kunalb123/next-step-bench.git && cd next-step-bench
-python3.12 -m venv .venv
+python3 -m venv .venv                                  # tested on Python 3.13.7, macOS
 .venv/bin/pip install -r requirements.txt
 cp .env.example .env    # then fill in NEXUS_API_KEY and FIREWORKS_PLATFORM_API_KEY
 ```
@@ -120,7 +120,7 @@ Every number in `results/` is computed from the traces in `runs/eval/<label>/tra
 .venv/bin/python scripts/07_results.py
 ```
 
-All eval scripts are resumable (existing traces are skipped) and re-check the locked-test fingerprint before running. `summary.json` is regenerated from the traces.
+All eval scripts are resumable (existing traces are skipped) and re-check the locked-test fingerprint before running. `summary.json` is regenerated from the traces. This whole section was run from a fresh clone into an empty temp folder before submission: setup, `validate_checks.py`, the fingerprint check, `07_results.py`, `06_report.py`, the cookbook install and a 2-item smoke eval (`05_eval.py --limit 2`, 6 attempts, 0 errors) all worked; the only thing not exercised there was the `--backend sampler` path (it imports `torch`, which the build sandbox blocks — the trained-checkpoint evals were run outside it).
 
 **Train and score the trained model (free tier):**
 
