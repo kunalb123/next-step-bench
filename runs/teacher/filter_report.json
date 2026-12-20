@@ -1,0 +1,107 @@
+{
+ "run_dir": "/Users/kunalbhandarkar/projects/fireworks-hackathon/runs/teacher",
+ "total_attempts": 900,
+ "total_passed": 798,
+ "sft_rows": 798,
+ "items_total": 300,
+ "items_with_a_passing_trace": 287,
+ "per_type": {
+  "moment:next_place": {
+   "attempts": 144,
+   "passed": 134,
+   "kept": 134,
+   "pass_rate": 0.9306
+  },
+  "moment:no_tool": {
+   "attempts": 144,
+   "passed": 142,
+   "kept": 142,
+   "pass_rate": 0.9861
+  },
+  "moment:right_place": {
+   "attempts": 144,
+   "passed": 144,
+   "kept": 144,
+   "pass_rate": 1.0
+  },
+  "moment:stop": {
+   "attempts": 144,
+   "passed": 97,
+   "kept": 97,
+   "pass_rate": 0.6736
+  },
+  "moment:take_fact": {
+   "attempts": 144,
+   "passed": 141,
+   "kept": 141,
+   "pass_rate": 0.9792
+  },
+  "task:conference_vs_offsite": {
+   "attempts": 18,
+   "passed": 16,
+   "kept": 16,
+   "pass_rate": 0.8889
+  },
+  "task:inbox_to_ticket": {
+   "attempts": 18,
+   "passed": 14,
+   "kept": 14,
+   "pass_rate": 0.7778
+  },
+  "task:late_order_event": {
+   "attempts": 18,
+   "passed": 9,
+   "kept": 9,
+   "pass_rate": 0.5
+  },
+  "task:oncall_handoff": {
+   "attempts": 18,
+   "passed": 18,
+   "kept": 18,
+   "pass_rate": 1.0
+  },
+  "task:order_status_email": {
+   "attempts": 18,
+   "passed": 18,
+   "kept": 18,
+   "pass_rate": 1.0
+  },
+  "task:outage_tickets_oncall": {
+   "attempts": 18,
+   "passed": 13,
+   "kept": 13,
+   "pass_rate": 0.7222
+  },
+  "task:policy_quote": {
+   "attempts": 18,
+   "passed": 16,
+   "kept": 16,
+   "pass_rate": 0.8889
+  },
+  "task:refund_followup": {
+   "attempts": 18,
+   "passed": 15,
+   "kept": 15,
+   "pass_rate": 0.8333
+  },
+  "task:renewal_reminder": {
+   "attempts": 18,
+   "passed": 14,
+   "kept": 14,
+   "pass_rate": 0.7778
+  },
+  "task:ticket_triage": {
+   "attempts": 18,
+   "passed": 7,
+   "kept": 7,
+   "pass_rate": 0.3889
+  }
+ },
+ "task_check_pass_rate": {
+  "outcome": 0.9778,
+  "coverage": 0.8833,
+  "order": 0.9667,
+  "efficiency": 0.8944,
+  "stopping": 1.0
+ }
+}

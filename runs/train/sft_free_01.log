@@ -1,0 +1,8 @@
+Run sft_free_01: SFT on glm-5p3-flash
+  Run page: file:///Users/kunalbhandarkar/projects/fireworks-hackathon/runs/train/sft_free_01/run.html
+  Opened in your browser. It updates as training runs.
+  Ctrl-C stops the run. To continue, rerun with the same --log-path and --init-from-checkpoint.
+[0s] Starting a serverless training session for glm-5p3-flash
+Free tier run: lower rate limits and slower than paid; it can wait behind paid work. Use training_tier='paid' for a faster run.
+✓ Connected. Training session: accounts/kunalb123/trainingSessions/ts-791d76bebd2d4af09a13aaf8f0878e3d (run run-e1e36de3a93549faa49d577f0b8fa469)
+[35s] Step 1/300: training

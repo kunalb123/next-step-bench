@@ -1,0 +1,38 @@
+{
+ "per_item_type": {
+  "moment:right_place": {
+   "attempts": 4,
+   "passed": 4,
+   "pass_rate": 1.0
+  },
+  "task:conference_vs_offsite": {
+   "attempts": 2,
+   "passed": 2,
+   "pass_rate": 1.0
+  }
+ },
+ "task_attempts": 2,
+ "task_full_pass": 2,
+ "task_check_pass_rate": {
+  "outcome": 1.0,
+  "coverage": 1.0,
+  "order": 1.0,
+  "efficiency": 1.0,
+  "stopping": 1.0
+ },
+ "total_attempts": 6,
+ "total_passed": 6,
+ "run": {
+  "model": "accounts/fireworks/models/glm-5p3",
+  "tries": 1,
+  "temperature": 0.7,
+  "seconds": 53.5,
+  "usage": {
+   "prompt_tokens": 21988,
+   "cached_tokens": 20972,
+   "completion_tokens": 838,
+   "calls": 13,
+   "cost_usd": 0.010561
+  }
+ }
+}

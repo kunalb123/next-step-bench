@@ -1,0 +1,7 @@
+{"event": "run_start", "ts": 1797804434.467372}
+{"event": "usage", "model": "accounts/fireworks/models/glm-5p3", "item_id": "moment_right_place_train_w01_03", "prompt_tokens": 1508, "cached_tokens": 1507, "completion_tokens": 13, "calls": 1, "cost_usd": 0.00045}
+{"event": "usage", "model": "accounts/fireworks/models/glm-5p3", "item_id": "moment_right_place_train_w01_02", "prompt_tokens": 1508, "cached_tokens": 1507, "completion_tokens": 13, "calls": 1, "cost_usd": 0.00045}
+{"event": "usage", "model": "accounts/fireworks/models/glm-5p3", "item_id": "moment_right_place_train_w01_01", "prompt_tokens": 1507, "cached_tokens": 1506, "completion_tokens": 17, "calls": 1, "cost_usd": 0.000468}
+{"event": "usage", "model": "accounts/fireworks/models/glm-5p3", "item_id": "moment_right_place_train_w01_04", "prompt_tokens": 1509, "cached_tokens": 1508, "completion_tokens": 29, "calls": 1, "cost_usd": 0.000521}
+{"event": "usage", "model": "accounts/fireworks/models/glm-5p3", "item_id": "task_conference_vs_offsite_train_w01_0", "prompt_tokens": 8802, "cached_tokens": 8241, "completion_tokens": 346, "calls": 5, "cost_usd": 0.00445}
+{"event": "usage", "model": "accounts/fireworks/models/glm-5p3", "item_id": "task_conference_vs_offsite_train_w02_1", "prompt_tokens": 7154, "cached_tokens": 6703, "completion_tokens": 420, "calls": 4, "cost_usd": 0.004222}
