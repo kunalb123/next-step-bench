@@ -238,14 +238,32 @@ def draw_chart(data: dict, path: Path) -> None:
     img.save(path)
 
 
+def embed_in_readme(md: str) -> bool:
+    """Copy RESULTS.md into README.md between the RESULTS markers (headings demoted one level)."""
+    readme = ROOT / "README.md"
+    if not readme.exists():
+        return False
+    s = readme.read_text()
+    begin, end = "<!-- RESULTS:BEGIN -->", "<!-- RESULTS:END -->"
+    if begin not in s or end not in s:
+        return False
+    body = "\n".join(("#" + ln if ln.startswith("#") else ln) for ln in md.strip().splitlines())
+    head, rest = s.split(begin, 1)
+    _, tail = rest.split(end, 1)
+    readme.write_text(head + begin + "\n" + body + "\n" + end + tail)
+    return True
+
+
 def main() -> int:
     data = {label: load_label(label) for _, label, _ in ROWS}
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     md = write_markdown(data)
     (OUT_DIR / "RESULTS.md").write_text(md)
     draw_chart(data, OUT_DIR / "chart.png")
+    embedded = embed_in_readme(md)
     print(md)
-    print(f"wrote {OUT_DIR / 'RESULTS.md'} and {OUT_DIR / 'chart.png'}")
+    print(f"wrote {OUT_DIR / 'RESULTS.md'} and {OUT_DIR / 'chart.png'}"
+          + (" and embedded the tables in README.md" if embedded else ""))
     return 0
 
 

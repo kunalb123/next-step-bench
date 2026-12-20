@@ -13,7 +13,7 @@
 #   runs/eval/trained_sft/summary.json      eval summary
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-COOKBOOK=/private/tmp/claude-501/s/176919523905/scratchpad/cookbook/training
+COOKBOOK="${COOKBOOK:-$ROOT/.cookbook/training}"   # git clone https://github.com/fw-ai-external/cookbook .cookbook && git -C .cookbook checkout 31ac78c && .venv/bin/pip install -e .cookbook/training
 RUN_NAME=sft_free_02
 LOGDIR="$ROOT/runs/train/$RUN_NAME"
 
