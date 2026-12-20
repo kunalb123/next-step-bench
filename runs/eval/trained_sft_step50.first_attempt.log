@@ -1,0 +1,243 @@
+locked test  | items 65 | attempts 195 | pending 195
+[transformers] You are using a model of type `glm5_next` to instantiate a model of type ``. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+ERROR moment_right_place_test_w01_01 try0: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_right_place_test_w01_01 try1: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_right_place_test_w01_01 try2: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_right_place_test_w01_02 try0: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_right_place_test_w01_02 try1: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_right_place_test_w01_02 try2: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_right_place_test_w01_03 try0: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_right_place_test_w01_03 try1: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_right_place_test_w01_03 try2: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_next_place_test_w01_01 try0: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_next_place_test_w01_01 try1: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_next_place_test_w01_01 try2: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_next_place_test_w01_02 try0: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_next_place_test_w01_02 try1: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_next_place_test_w01_02 try2: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_next_place_test_w01_03 try0: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_next_place_test_w01_03 try1: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_next_place_test_w01_03 try2: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_take_fact_test_w01_01 try0: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_take_fact_test_w01_01 try1: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_take_fact_test_w01_01 try2: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_take_fact_test_w01_02 try0: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_take_fact_test_w01_02 try1: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_take_fact_test_w01_02 try2: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_take_fact_test_w01_03 try0: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+[25/195] 0s
+ERROR moment_take_fact_test_w01_03 try1: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_take_fact_test_w01_03 try2: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_stop_test_w01_01 try0: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_stop_test_w01_01 try1: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_stop_test_w01_01 try2: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_stop_test_w01_02 try0: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_stop_test_w01_02 try1: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_stop_test_w01_02 try2: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_stop_test_w01_03 try0: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_stop_test_w01_03 try1: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_stop_test_w01_03 try2: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_no_tool_test_w01_01 try0: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_no_tool_test_w01_01 try1: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_no_tool_test_w01_01 try2: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_no_tool_test_w01_02 try0: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_no_tool_test_w01_02 try1: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_no_tool_test_w01_02 try2: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_no_tool_test_w01_03 try0: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_no_tool_test_w01_03 try1: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_no_tool_test_w01_03 try2: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_right_place_test_w02_01 try0: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_right_place_test_w02_01 try1: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_right_place_test_w02_01 try2: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_right_place_test_w02_02 try0: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_right_place_test_w02_02 try1: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+[50/195] 0s
+ERROR moment_right_place_test_w02_02 try2: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_right_place_test_w02_03 try0: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_right_place_test_w02_03 try1: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_right_place_test_w02_03 try2: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_next_place_test_w02_01 try0: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_next_place_test_w02_01 try1: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_next_place_test_w02_01 try2: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_next_place_test_w02_02 try0: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_next_place_test_w02_02 try1: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_next_place_test_w02_02 try2: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_next_place_test_w02_03 try0: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_next_place_test_w02_03 try1: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_next_place_test_w02_03 try2: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_take_fact_test_w02_01 try0: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_take_fact_test_w02_01 try1: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_take_fact_test_w02_01 try2: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_take_fact_test_w02_02 try0: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_take_fact_test_w02_02 try1: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_take_fact_test_w02_02 try2: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_take_fact_test_w02_03 try0: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_take_fact_test_w02_03 try1: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_take_fact_test_w02_03 try2: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_stop_test_w02_01 try0: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_stop_test_w02_01 try1: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_stop_test_w02_01 try2: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+[75/195] 0s
+ERROR moment_stop_test_w02_02 try0: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_stop_test_w02_02 try1: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_stop_test_w02_02 try2: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_stop_test_w02_03 try0: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_stop_test_w02_03 try1: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_stop_test_w02_03 try2: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_no_tool_test_w02_01 try0: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_no_tool_test_w02_01 try1: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_no_tool_test_w02_01 try2: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_no_tool_test_w02_02 try0: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_no_tool_test_w02_02 try1: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_no_tool_test_w02_02 try2: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_no_tool_test_w02_03 try0: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_no_tool_test_w02_03 try1: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_no_tool_test_w02_03 try2: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_right_place_test_w03_01 try0: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_right_place_test_w03_01 try1: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_right_place_test_w03_01 try2: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_right_place_test_w03_02 try0: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_right_place_test_w03_02 try1: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_right_place_test_w03_02 try2: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_next_place_test_w03_01 try0: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_next_place_test_w03_01 try1: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_next_place_test_w03_01 try2: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_next_place_test_w03_02 try0: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+[100/195] 0s
+ERROR moment_next_place_test_w03_02 try1: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_next_place_test_w03_02 try2: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_take_fact_test_w03_01 try0: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_take_fact_test_w03_01 try1: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_take_fact_test_w03_01 try2: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_take_fact_test_w03_02 try0: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_take_fact_test_w03_02 try1: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_take_fact_test_w03_02 try2: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_stop_test_w03_01 try0: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_stop_test_w03_01 try1: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_stop_test_w03_01 try2: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_stop_test_w03_02 try0: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_stop_test_w03_02 try1: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_stop_test_w03_02 try2: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_no_tool_test_w03_01 try0: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_no_tool_test_w03_01 try1: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_no_tool_test_w03_01 try2: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_no_tool_test_w03_02 try0: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_no_tool_test_w03_02 try1: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_no_tool_test_w03_02 try2: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_right_place_test_w04_01 try0: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_right_place_test_w04_01 try1: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_right_place_test_w04_01 try2: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_right_place_test_w04_02 try0: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_right_place_test_w04_02 try1: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+[125/195] 0s
+ERROR moment_right_place_test_w04_02 try2: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_next_place_test_w04_01 try0: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_next_place_test_w04_01 try1: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_next_place_test_w04_01 try2: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_next_place_test_w04_02 try0: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_next_place_test_w04_02 try1: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_next_place_test_w04_02 try2: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_take_fact_test_w04_01 try0: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_take_fact_test_w04_01 try1: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_take_fact_test_w04_01 try2: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_take_fact_test_w04_02 try0: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_take_fact_test_w04_02 try1: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_take_fact_test_w04_02 try2: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_stop_test_w04_01 try0: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_stop_test_w04_01 try1: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_stop_test_w04_01 try2: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_stop_test_w04_02 try0: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_stop_test_w04_02 try1: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_stop_test_w04_02 try2: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_no_tool_test_w04_01 try0: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_no_tool_test_w04_01 try1: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_no_tool_test_w04_01 try2: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_no_tool_test_w04_02 try0: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_no_tool_test_w04_02 try1: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR moment_no_tool_test_w04_02 try2: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+[150/195] 0s
+ERROR task_conference_vs_offsite_test_w01_0 try0: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR task_conference_vs_offsite_test_w01_0 try1: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR task_conference_vs_offsite_test_w01_0 try2: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR task_conference_vs_offsite_test_w02_1 try0: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR task_conference_vs_offsite_test_w02_1 try1: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR task_conference_vs_offsite_test_w02_1 try2: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR task_late_order_event_test_w03_0 try0: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR task_late_order_event_test_w03_0 try1: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR task_late_order_event_test_w03_0 try2: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR task_late_order_event_test_w04_1 try0: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR task_late_order_event_test_w04_1 try1: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR task_late_order_event_test_w04_1 try2: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR task_outage_tickets_oncall_test_w01_0 try0: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR task_outage_tickets_oncall_test_w01_0 try1: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR task_outage_tickets_oncall_test_w01_0 try2: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR task_outage_tickets_oncall_test_w02_1 try0: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR task_outage_tickets_oncall_test_w02_1 try1: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR task_outage_tickets_oncall_test_w02_1 try2: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR task_inbox_to_ticket_test_w03_0 try0: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR task_inbox_to_ticket_test_w03_0 try1: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR task_inbox_to_ticket_test_w03_0 try2: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR task_inbox_to_ticket_test_w04_1 try0: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR task_inbox_to_ticket_test_w04_1 try1: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR task_inbox_to_ticket_test_w04_1 try2: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR task_renewal_reminder_test_w01_0 try0: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+[175/195] 0s
+ERROR task_renewal_reminder_test_w01_0 try1: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR task_renewal_reminder_test_w01_0 try2: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR task_renewal_reminder_test_w02_1 try0: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR task_renewal_reminder_test_w02_1 try1: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR task_renewal_reminder_test_w02_1 try2: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR task_order_status_email_test_w03_0 try0: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR task_order_status_email_test_w03_0 try1: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR task_order_status_email_test_w03_0 try2: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR task_ticket_triage_test_w04_0 try0: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR task_ticket_triage_test_w04_0 try1: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR task_ticket_triage_test_w04_0 try2: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR task_policy_quote_test_w01_0 try0: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR task_policy_quote_test_w01_0 try1: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR task_policy_quote_test_w01_0 try2: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR task_oncall_handoff_test_w02_0 try0: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR task_oncall_handoff_test_w02_0 try1: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR task_oncall_handoff_test_w02_0 try2: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR task_refund_followup_test_w03_0 try0: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR task_refund_followup_test_w03_0 try1: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+ERROR task_refund_followup_test_w03_0 try2: ValueError: Tokenizer is required to convert integer stop token IDs to string stop sequences for the completions API
+[195/195] 0s
+{
+ "attempts": 0,
+ "items": 0,
+ "moments": {
+  "items": 0,
+  "pass_rate": null,
+  "per_kind": {}
+ },
+ "tasks": {
+  "items": 0,
+  "mean_score": null,
+  "full_pass_rate": null,
+  "per_check_pass_rate": {},
+  "per_template": {}
+ },
+ "per_try": {},
+ "spread": {
+  "moment_mean_within_item_range": null,
+  "task_mean_within_item_range": null
+ },
+ "run": {
+  "label": "trained_sft_step50",
+  "backend": "sampler",
+  "model": "kunalb123/run-cecf96ea92a048c1a5db1f5582de4425/step-50",
+  "tries": 3,
+  "temperature": 0.7,
+  "max_tokens": 2048,
+  "checked_hint": false,
+  "locked_sha256": "ec83fba94500bf1cb530441d852b719cb4313cb25b59f3b568e583a5f0624c61",
+  "usage": {
+   "prompt_tokens": 0,
+   "cached_tokens": 0,
+   "completion_tokens": 0,
+   "calls": 0,
+   "cost_usd": 0.0
+  }
+ }
+}

@@ -46,6 +46,9 @@ class SamplerBackend:
             inference_url=self.url,
             model=model_name,
             api_key=self.api_key,
+            # The completions API takes string stop sequences; the SDK decodes
+            # the renderer's stop token IDs with this tokenizer.
+            tokenizer=self.tokenizer,
             additional_headers=self.service._serverless_sampling_headers(),
         )
 
