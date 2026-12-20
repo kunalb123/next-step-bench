@@ -120,6 +120,13 @@ Every number in `results/` is computed from the traces in `runs/eval/<label>/tra
 .venv/bin/python scripts/07_results.py
 ```
 
+**Run one item live (for a demo):**
+
+```bash
+.venv/bin/python scripts/run_item.py moment_stop_test_w02_01        # untrained Flash, 1 try, prints the transcript + score
+.venv/bin/python scripts/run_item.py task_inbox_to_ticket_test_w03_0
+```
+
 All eval scripts are resumable (existing traces are skipped) and re-check the locked-test fingerprint before running. `summary.json` is regenerated from the traces. This whole section was run from a fresh clone into an empty temp folder before submission: setup, `validate_checks.py`, the fingerprint check, `07_results.py`, `06_report.py`, the cookbook install and a 2-item smoke eval (`05_eval.py --limit 2`, 6 attempts, 0 errors) all worked; the only thing not exercised there was the `--backend sampler` path (it imports `torch`, which the build sandbox blocks — the trained-checkpoint evals were run outside it).
 
 **Train and score the trained model (free tier):**
@@ -210,7 +217,12 @@ Measured (`runs/eval/untrained_flash*/summary.json`): tasks mean 0.8711 → 0.89
 | ceiling_kimi (`runs/eval/ceiling_kimi/usage.jsonl`) | kimi-k3p1-pro | 340 | 616,236 | 267,206 | 51,100 | $1.2625 |
 | trained_sft_step50 (`runs/eval/trained_sft_step50/usage.jsonl`) | LoRA on glm-5p3-flash | see file | | | | $0 (free while session open) |
 
-Inference runs used the **Nexus key** (counted against the pass; the Nexus billing usage API shows $0.0000 billed for these models). The only platform-key spend was the 18 teacher T4 re-runs after the assignee bug fix ($0.0997 list price, included in the teacher row) and the free training tier ($0). No dedicated GPUs were rented. Total list price of all logged inference runs is about $2.9.
+Total list price of all logged inference runs: **$2.87** (the table above totals $2.8687, plus a $0.0014 two-item smoke eval run from the fresh-clone test).
+
+**What was actually billed** — checked against the Fireworks billing usage API on 2026-12-20 (UTC):
+- **Nexus account** (`bhandarkar-ku-xi50a5`, inference key): `glm-5p3`, `glm-5p3-flash` and `kimi-k3p1-pro` all show `costNanoUsd: 0` — every inference run, including both ceiling runs, counted against Nexus included usage, not a separate bill.
+- **Platform account** (`kunalb123`, training key): the 18 teacher T4 re-runs ($0.0997 list) also show `costNanoUsd: 0`; serverless training shows 462,263 training tokens for session `ts-791cda304ecb47069a670dc67da35c82` (plus 55,844 from an aborted first attempt) with `costNanoUsd: 0` — the free tier.
+- Billed to date: **$0.00**; the $9 of platform credits is untouched. No dedicated GPUs were rented.
 
 ## 9. Limits — what this does not show
 
@@ -238,7 +250,7 @@ This project was built with an AI coding agent — **Claude Code, running throug
 ```
 opsdesk/         world, tools, moments, tasks, code scoring, agent harness, sampler, checked-list
 scripts/         01 freeze test · 02 train items · 03 teacher traces · 04 filter · 05 eval · 06 report
-                 07_results.py (RESULTS.md + chart.png) · validate_checks · run_sft_training.sh · watch_checkpoints.sh
+                 07_results.py (RESULTS.md + chart.png) · run_item.py · validate_checks · run_sft_training.sh · watch_checkpoints.sh
 data/            locked_test.json (+ .sha256), train_items.json, sft_train.jsonl
 runs/            teacher/, nexus_check/, train/, eval/ — every trace, usage log and summary
 results/         RESULTS.md + chart.png (from 07_results.py), breakdown.md (from 06_report.py)
