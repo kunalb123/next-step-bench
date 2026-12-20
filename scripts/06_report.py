@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build results/results.md from the saved eval run files (no model calls).
+"""Build results/breakdown.md from the saved eval run files (no model calls).
 
 Reads runs/eval/<label>/summary.json and aggregates usage from
 runs/eval/<label>/usage.jsonl. Every number in the results section of the
@@ -80,7 +80,7 @@ def main():
     out += ["", "## Usage (list price, from usage.jsonl)", "",
             "| run | model | calls | prompt tokens | cached | completion | list price |", "|---|---|---|---|---|---|---|", *usage_rows, ""]
     os.makedirs(os.path.join(ROOT, "results"), exist_ok=True)
-    dst = os.path.join(ROOT, "results", "results.md")
+    dst = os.path.join(ROOT, "results", "breakdown.md")
     open(dst, "w").write("\n".join(out) + "\n")
     print("\n".join(out))
 
