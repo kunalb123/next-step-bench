@@ -14,3 +14,17 @@
 2026-12-20 14:23:57,711 INFO training.utils.checkpoints Periodic checkpoints: each epoch end and at least every 30.0 minutes
 2026-12-20 14:23:57,711 INFO training.utils.checkpoints Checkpoint plan: resumable + promotable at epoch ends and every 50 steps
 2026-12-20 14:23:57,711 INFO training.utils.checkpoints Final checkpoint: resumable + promotable; promotion: disabled (no output_model_id)
+2026-12-20 14:28:45,239 INFO training.recipes.sft_loop Step 1/300 | Loss: 0.5480 | PPL: 1.73 | tok/s: 53 | tokens: 15149 | depth: 4
+2026-12-20 14:28:45,240 INFO training.metrics {"type": "metrics", "step": 1, "ce_loss": 0.5479919158036464, "ppl": 1.7297759921225548, "tokens_per_sec": 52.68708391726285, "lr": 0.0001, "epoch": 1, "batch_examples": 8, "seq_len_mean": 1893.625, "seq_len_max": 2671, "total_tokens": 15149}
+2026-12-20 14:31:48,586 INFO training.recipes.sft_loop Step 2/300 | Loss: 0.2686 | PPL: 1.31 | tok/s: 60 | tokens: 13148 | depth: 4
+2026-12-20 14:31:48,586 INFO training.metrics {"type": "metrics", "step": 2, "ce_loss": 0.2685571414081796, "ppl": 1.3080757201837478, "tokens_per_sec": 60.09455110036435, "lr": 0.0001, "epoch": 1, "batch_examples": 8, "seq_len_mean": 1643.5, "seq_len_max": 2126, "total_tokens": 13148}
+2026-12-20 14:34:28,406 INFO training.recipes.sft_loop Step 3/300 | Loss: 0.1844 | PPL: 1.20 | tok/s: 67 | tokens: 13783 | depth: 4
+2026-12-20 14:34:28,406 INFO training.metrics {"type": "metrics", "step": 3, "ce_loss": 0.18441623318365424, "ppl": 1.2025162461082586, "tokens_per_sec": 66.7201022509917, "lr": 0.0001, "epoch": 1, "batch_examples": 8, "seq_len_mean": 1722.875, "seq_len_max": 2240, "total_tokens": 13783}
+2026-12-20 14:34:43,089 INFO training.recipes.sft_loop Step 4/300 | Loss: 0.2866 | PPL: 1.33 | tok/s: 87 | tokens: 13764 | depth: 4
+2026-12-20 14:34:43,089 INFO training.metrics {"type": "metrics", "step": 4, "ce_loss": 0.28658120057240133, "ppl": 1.331866311810357, "tokens_per_sec": 86.52922174446255, "lr": 0.0001, "epoch": 1, "batch_examples": 8, "seq_len_mean": 1720.5, "seq_len_max": 2377, "total_tokens": 13764}
+2026-12-20 14:34:56,711 INFO training.recipes.sft_loop Step 5/300 | Loss: 0.3758 | PPL: 1.46 | tok/s: 107 | tokens: 14496 | depth: 4
+2026-12-20 14:34:56,711 INFO training.metrics {"type": "metrics", "step": 5, "ce_loss": 0.3758166695293868, "ppl": 1.4561801471067717, "tokens_per_sec": 106.73751536184491, "lr": 0.0001, "epoch": 1, "batch_examples": 8, "seq_len_mean": 1812.0, "seq_len_max": 2538, "total_tokens": 14496}
+2026-12-20 14:37:23,824 INFO training.recipes.sft_loop Step 6/300 | Loss: 0.1992 | PPL: 1.22 | tok/s: 104 | tokens: 13487 | depth: 4
+2026-12-20 14:37:23,826 INFO training.metrics {"type": "metrics", "step": 6, "ce_loss": 0.1992491383435374, "ppl": 1.220485997885111, "tokens_per_sec": 103.9891887373651, "lr": 0.0001, "epoch": 1, "batch_examples": 8, "seq_len_mean": 1685.875, "seq_len_max": 2469, "total_tokens": 13487}
+2026-12-20 14:38:45,714 INFO training.recipes.sft_loop Step 7/300 | Loss: 0.3801 | PPL: 1.46 | tok/s: 110 | tokens: 13977 | depth: 4
+2026-12-20 14:38:45,715 INFO training.metrics {"type": "metrics", "step": 7, "ce_loss": 0.3800856281231508, "ppl": 1.4624098074801466, "tokens_per_sec": 110.1392725128665, "lr": 0.0001, "epoch": 1, "batch_examples": 8, "seq_len_mean": 1747.125, "seq_len_max": 2172, "total_tokens": 13977}

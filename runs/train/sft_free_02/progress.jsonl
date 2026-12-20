@@ -2,3 +2,10 @@
 {"t": "2026-12-20T22:23:45+00:00", "elapsed_s": 0.1, "event": "session_starting", "base_model": "accounts/fireworks/models/glm-5p3-flash"}
 {"t": "2026-12-20T22:23:53+00:00", "elapsed_s": 8.1, "event": "session_started", "session": "accounts/kunalb123/trainingSessions/ts-791cda304ecb47069a670dc67da35c82", "run": "run-cecf96ea92a048c1a5db1f5582de4425"}
 {"t": "2026-12-20T22:23:57+00:00", "elapsed_s": 12.6, "event": "training_started", "step": 1, "total_steps": 300}
+{"t": "2026-12-20T22:28:45+00:00", "elapsed_s": 300.1, "event": "step_finished", "step": 1, "total_steps": 300, "loss": 0.5479919158036464, "grad_norm": 11.65109634399414}
+{"t": "2026-12-20T22:31:48+00:00", "elapsed_s": 483.5, "event": "step_finished", "step": 2, "total_steps": 300, "loss": 0.2685571414081796, "grad_norm": 11.718437194824219}
+{"t": "2026-12-20T22:34:28+00:00", "elapsed_s": 643.3, "event": "step_finished", "step": 3, "total_steps": 300, "loss": 0.18441623318365424, "grad_norm": 6.838346004486084}
+{"t": "2026-12-20T22:34:43+00:00", "elapsed_s": 658.0, "event": "step_finished", "step": 4, "total_steps": 300, "loss": 0.28658120057240133, "grad_norm": 6.472034931182861}
+{"t": "2026-12-20T22:34:56+00:00", "elapsed_s": 671.6, "event": "step_finished", "step": 5, "total_steps": 300, "loss": 0.3758166695293868, "grad_norm": 6.429890155792236}
+{"t": "2026-12-20T22:37:23+00:00", "elapsed_s": 818.7, "event": "step_finished", "step": 6, "total_steps": 300, "loss": 0.1992491383435374, "grad_norm": 8.397420883178711}
+{"t": "2026-12-20T22:38:45+00:00", "elapsed_s": 900.6, "event": "step_finished", "step": 7, "total_steps": 300, "loss": 0.3800856281231508, "grad_norm": 7.522089958190918}

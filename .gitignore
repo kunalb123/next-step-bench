@@ -8,3 +8,4 @@ serverless_sft_logs/
 *.egg-info/
 .pytest_cache/
 .claude/
+next-step-bench/

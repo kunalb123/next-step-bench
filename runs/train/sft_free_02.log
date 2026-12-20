@@ -6,3 +6,10 @@ Run sft_free_02: SFT on glm-5p3-flash
 Free tier run: lower rate limits and slower than paid; it can wait behind paid work. Use training_tier='paid' for a faster run.
 ✓ Connected. Training session: accounts/kunalb123/trainingSessions/ts-791cda304ecb47069a670dc67da35c82 (run run-cecf96ea92a048c1a5db1f5582de4425)
 [12s] Step 1/300: training
+✓ Step 1/300 done in 4m 47s · loss 0.548
+✓ Step 2/300 done in 3m 03s · loss 0.2686
+✓ Step 3/300 done in 2m 39s · loss 0.1844
+✓ Step 4/300 done in 14s · loss 0.2866
+✓ Step 5/300 done in 13s · loss 0.3758
+✓ Step 6/300 done in 2m 27s · loss 0.1992
+✓ Step 7/300 done in 1m 21s · loss 0.3801
