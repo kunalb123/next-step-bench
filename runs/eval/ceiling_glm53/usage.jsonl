@@ -195,3 +195,5 @@
 {"event": "usage", "model": "accounts/fireworks/models/glm-5p3", "item_id": "task_ticket_triage_test_w04_0", "prompt_tokens": 8097, "cached_tokens": 7368, "completion_tokens": 284, "calls": 4, "cost_usd": 0.004186}
 {"event": "usage", "model": "accounts/fireworks/models/glm-5p3", "item_id": "task_renewal_reminder_test_w01_0", "prompt_tokens": 7451, "cached_tokens": 6784, "completion_tokens": 329, "calls": 4, "cost_usd": 0.004145}
 {"event": "usage", "model": "accounts/fireworks/models/glm-5p3", "item_id": "task_refund_followup_test_w03_0", "prompt_tokens": 7734, "cached_tokens": 7151, "completion_tokens": 273, "calls": 4, "cost_usd": 0.003877}
+{"event": "usage", "model": "accounts/fireworks/models/glm-5p3", "item_id": "task_policy_quote_test_w01_0", "prompt_tokens": 5620, "cached_tokens": 5617, "completion_tokens": 240, "calls": 3, "cost_usd": 0.002521}
+{"event": "usage", "model": "accounts/fireworks/models/glm-5p3", "item_id": "task_oncall_handoff_test_w02_0", "prompt_tokens": 6281, "cached_tokens": 5350, "completion_tokens": 293, "calls": 3, "cost_usd": 0.003984}

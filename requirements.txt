@@ -1,0 +1,8 @@
+fireworks-ai==1.2.46
+openai==3.74.1
+httpx==0.29.0
+pydantic==2.12.5
+transformers==5.13.0
+tokenizers==0.22.2
+huggingface-hub==1.33.0
+torch==2.16.0
