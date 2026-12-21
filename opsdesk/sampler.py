@@ -2,15 +2,17 @@
 
 A run's checkpoint is referenced as ``<account>/<run_id>/<label>`` (for example
 ``kunalb123/run-<hex>/step-50``). The sampling gateway addresses serverless
-checkpoints by their session-scoped resource name instead:
-``accounts/<account>/trainingSessions/<ts>/checkpoints/<stored name>``, where
-the stored name is ``<run_id>-<label>-<suffix>``. ``resolve_sampler_checkpoint``
-turns one into the other using the run's progress file, training log and the
-control-plane checkpoint list.
+checkpoints as
+``accounts/<account>/trainingSessions/<ts>/checkpoints/<account>/<run_id>/<name>``
+(or ``accounts/<account>/trainingSamplers/checkpoints/<account>/<run_id>/<name>``
+through a standalone sampler route), where the service stored the checkpoint
+under ``<run_id>-<label>-<suffix>``. ``candidate_model_names`` builds those
+paths from the run's progress file, training log and the control-plane
+checkpoint list; the backend tries them in order and moves on when the gateway
+rejects a model name with 400.
 
-Sampling goes to the training session's rollout host (the SDK's standalone
-sampling path), which costs $0 while the training session is open. Only the
-training (platform) API key is used here.
+Sampling goes to the training session's rollout host, which costs $0 while the
+training session is open. Only the training (platform) API key is used here.
 """
 from __future__ import annotations
 
@@ -117,21 +119,20 @@ def _stored_name_from_api(session: str, run_id: str, caller: str, api_key: str) 
     return None
 
 
-def resolve_sampler_checkpoint(model_path: str, api_key: str | None = None, wait_s: float = 120.0) -> str:
-    """Turn a run checkpoint ref into the session-scoped path the gateway serves.
+def resolve_checkpoint(model_path: str, api_key: str | None = None, wait_s: float = 120.0) -> dict:
+    """Resolve a run checkpoint ref to the pieces the gateway path is built from.
 
-    Accepts ``<account>/<run_id>/<label>`` and returns
-    ``accounts/<account>/trainingSessions/<ts>/checkpoints/<stored name>``.
-    Paths that already name a training session pass through unchanged. Waits up
-    to ``wait_s`` for the checkpoint to show up (the eval starts as soon as the
-    trainer reports it saved).
+    Accepts ``<account>/<run_id>/<label>`` (or the stored name in place of the
+    label) and returns ``{"account", "run_id", "label", "session", "stored"}``
+    where ``stored`` is the checkpoint name the service saved it under
+    (``<run_id>-<label>-<suffix>``). Waits up to ``wait_s`` for the checkpoint
+    to be listed (the eval starts as soon as the trainer reports it saved).
+    Returns ``{}`` for refs it does not recognise.
     """
     ref = model_path.strip().strip("/")
-    if ref.startswith("accounts/") and "/trainingSessions/" in ref:
-        return ref
     parts = ref.split("/")
     if len(parts) != 3 or not parts[1].startswith("run-"):
-        return model_path
+        return {}
     account, run_id, caller = parts
     m = re.fullmatch(re.escape(run_id) + r"-(.+)-[0-9a-f]{8}", caller)
     if m:  # already a stored name: look it up by its original label
@@ -139,24 +140,48 @@ def resolve_sampler_checkpoint(model_path: str, api_key: str | None = None, wait
     key = api_key or os.environ.get("FIREWORKS_PLATFORM_API_KEY", "")
     session = _find_session(account, run_id)
     if session is None:
-        print(f"warning: no training session found for {model_path!r}; using the ref as given", file=sys.stderr)
-        return model_path
+        print(f"warning: no training session found for {model_path!r}", file=sys.stderr)
+        return {}
     deadline = time.time() + wait_s
     while True:
-        stored = (
-            _stored_name_from_logs(run_id, caller)
-            or (_stored_name_from_api(session, run_id, caller, key) if key else None)
-            or (caller if re.fullmatch(re.escape(f"{run_id}-{caller}") + r"-[0-9a-f]{8}", caller) else None)
+        stored = _stored_name_from_logs(run_id, caller) or (
+            _stored_name_from_api(session, run_id, caller, key) if key else None
         )
         if stored:
-            return f"{session}/checkpoints/{stored}"
+            return {"account": account, "run_id": run_id, "label": caller, "session": session, "stored": stored}
         if time.time() >= deadline:
-            print(
-                f"warning: sampler checkpoint {model_path!r} not listed yet; using the ref as given",
-                file=sys.stderr,
-            )
-            return model_path
+            print(f"warning: sampler checkpoint {model_path!r} not listed yet", file=sys.stderr)
+            return {"account": account, "run_id": run_id, "label": caller, "session": session, "stored": ""}
         time.sleep(3.0)
+
+
+def candidate_model_names(model_path: str, api_key: str | None = None) -> list[tuple[str, str | None]]:
+    """Gateway model names to try, in order, as ``(model, training_run)``.
+
+    A non-None ``training_run`` means the standalone sampler route must be
+    bound for that run before sampling. The gateway accepts a session-scoped
+    checkpoint path ``accounts/<a>/trainingSessions/<ts>/checkpoints/<a>/<run>/<name>``
+    or a standalone ``accounts/<a>/trainingSamplers/checkpoints/<a>/<run>/<name>``;
+    which of the saved label or the stored name it expects as ``<name>`` is
+    not documented, so both are tried (the backend falls through on a 400).
+    """
+    ref = model_path.strip().strip("/")
+    if ref.startswith("accounts/") and ("/trainingSessions/" in ref or "/trainingSamplers/" in ref):
+        return [(ref, None)]
+    info = resolve_checkpoint(ref, api_key=api_key)
+    if not info:
+        return [(model_path, None)]
+    a, run, label, session, stored = info["account"], info["run_id"], info["label"], info["session"], info["stored"]
+    names = [label] + ([stored] if stored and stored != label else [])
+    out: list[tuple[str, str | None]] = []
+    for name in names:
+        out.append((f"{session}/checkpoints/{a}/{run}/{name}", None))
+    if stored:
+        out.append((f"{session}/checkpoints/{stored}", None))
+    training_run = f"accounts/{a}/trainingRuns/{run}"
+    for name in names:
+        out.append((f"accounts/{a}/trainingSamplers/checkpoints/{a}/{run}/{name}", training_run))
+    return out
 
 
 class SamplerBackend:
@@ -180,19 +205,30 @@ class SamplerBackend:
         self.max_tokens = max_tokens
         self.api_key = api_key or os.environ["FIREWORKS_PLATFORM_API_KEY"]
         self.url = base_url
-        self.model_path = resolve_sampler_checkpoint(model_path, api_key=self.api_key)
         # Session-less client: never creates or reserves a training session.
         self.service = FiretitanServiceClient(api_key=self.api_key, base_url=self.url, _skip_session=True)
         self.tokenizer = get_tokenizer(tokenizer_model, renderer_name=renderer_name)
         self.renderer = get_renderer(renderer_name, self.tokenizer)
-        if self.model_path.startswith("accounts/") and "/trainingSessions/" in self.model_path:
-            # Session-scoped path: the gateway routes straight to that
-            # session's rollout host (the SDK's standalone sampling path).
-            model_name = self.model_path
-        else:
-            model_name, training_run = self.service._standalone_checkpoint_sampling_model_name(self.model_path)
+        self._create = FiretitanSamplingClient.create
+        self.candidates = candidate_model_names(model_path, api_key=self.api_key)
+        self._bound_run: str | None = None
+        self._cand_idx = -1
+        self._use_next_candidate()
+
+    def _use_next_candidate(self) -> None:
+        self._cand_idx += 1
+        model_name, training_run = self.candidates[self._cand_idx]
+        if training_run and training_run != self._bound_run:
             self.service._bind_standalone_sampler_route(self.url, training_run=training_run)
-        self.sampler = FiretitanSamplingClient.create(
+            self._bound_run = training_run
+        self.model_name = model_name
+        old = getattr(self, "sampler", None)
+        if old is not None:
+            try:
+                old.close()
+            except Exception:
+                pass
+        self.sampler = self._create(
             inference_url=self.url,
             model=model_name,
             api_key=self.api_key,
@@ -213,20 +249,31 @@ class SamplerBackend:
             temperature=temperature,
             stop=self.renderer.get_stop_sequences(),
         )
-        try:
-            fut = self.sampler.sample(prompt=prompt, num_samples=1, sampling_params=params)
-            res = fut.result() if hasattr(fut, "result") else fut
-        except Exception as exc:  # surface the server's error body
-            resp = getattr(exc, "response", None)
-            body = ""
-            if resp is not None:
-                try:
-                    body = resp.text[:1200]
-                except Exception:
-                    pass
-            raise RuntimeError(
-                f"sampler request failed: {type(exc).__name__}: {str(exc)[:300]} | body: {body}"
-            ) from exc
+        while True:
+            try:
+                fut = self.sampler.sample(prompt=prompt, num_samples=1, sampling_params=params)
+                res = fut.result() if hasattr(fut, "result") else fut
+                break
+            except Exception as exc:  # surface the server's error body
+                resp = getattr(exc, "response", None)
+                body = ""
+                if resp is not None:
+                    try:
+                        body = resp.text[:1200]
+                    except Exception:
+                        pass
+                # A 400 about the model name means this candidate is not the
+                # form the gateway expects: try the next one.
+                if "400" in str(exc) and self._cand_idx + 1 < len(self.candidates):
+                    print(
+                        f"sampler: model {self.model_name!r} rejected (400); trying next candidate",
+                        file=sys.stderr,
+                    )
+                    self._use_next_candidate()
+                    continue
+                raise RuntimeError(
+                    f"sampler request failed: {type(exc).__name__}: {str(exc)[:300]} | body: {body}"
+                ) from exc
         out_tokens = list(res.sequences[0].tokens)
         msg, _termination = self.renderer.parse_response(out_tokens)
         out: dict = {"role": "assistant", "content": msg.get("content") or ""}
