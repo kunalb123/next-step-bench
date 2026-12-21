@@ -3,3 +3,5 @@
 [15:45:09] eval for step 50 finished (exit 0)
 [16:45:57] scoring kunalb123/run-cecf96ea92a048c1a5db1f5582de4425/step-100 -> runs/eval/trained_sft_step100 (cutoff 18:30)
 [16:46:07] eval for step 100 finished (exit 0)
+[18:30:09] cutoff 18:30 reached — exiting
+[18:30:09] watcher done

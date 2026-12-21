@@ -287,11 +287,24 @@ class SamplerBackend:
         if tcs:
             out["tool_calls"] = []
             for i, tc in enumerate(tcs):
-                fn = tc.get("function") or {}
+                # The renderer returns ToolCall models (attributes); hosted-API
+                # backends return OpenAI dicts. Accept either.
+                if isinstance(tc, dict):
+                    fn = tc.get("function") or {}
+                    tid = tc.get("id")
+                    fname = fn.get("name", "")
+                    fargs = fn.get("arguments") or "{}"
+                else:
+                    fn = getattr(tc, "function", None)
+                    tid = getattr(tc, "id", None)
+                    fname = getattr(fn, "name", "") if fn is not None else ""
+                    fargs = (getattr(fn, "arguments", None) or "{}") if fn is not None else "{}"
+                if not isinstance(fargs, str):
+                    fargs = json.dumps(fargs)
                 out["tool_calls"].append({
-                    "id": tc.get("id") or f"call_{i}",
+                    "id": tid or f"call_{i}",
                     "type": "function",
-                    "function": {"name": fn.get("name", ""), "arguments": fn.get("arguments") or "{}"},
+                    "function": {"name": fname, "arguments": fargs},
                 })
         usage = Usage()
         # Free sampling while the training session is open: tokens are recorded, cost is 0.

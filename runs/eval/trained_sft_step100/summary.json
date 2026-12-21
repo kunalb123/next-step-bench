@@ -1,0 +1,77 @@
+{
+ "attempts": 33,
+ "items": 11,
+ "moments": {
+  "items": 11,
+  "pass_rate": 1.0,
+  "per_kind": {
+   "no_tool": {
+    "n": 18,
+    "pass_rate": 1.0
+   },
+   "take_fact": {
+    "n": 15,
+    "pass_rate": 1.0
+   }
+  }
+ },
+ "tasks": {
+  "items": 0,
+  "mean_score": null,
+  "full_pass_rate": null,
+  "per_check_pass_rate": {},
+  "per_template": {}
+ },
+ "per_try": {
+  "try0": {
+   "moment_pass_rate": 1.0,
+   "task_mean_score": null,
+   "combined": 1.0
+  },
+  "try1": {
+   "moment_pass_rate": 1.0,
+   "task_mean_score": null,
+   "combined": 1.0
+  },
+  "try2": {
+   "moment_pass_rate": 1.0,
+   "task_mean_score": null,
+   "combined": 1.0
+  }
+ },
+ "spread": {
+  "moment_mean_within_item_range": 0.0,
+  "task_mean_within_item_range": null
+ },
+ "across_tries": {
+  "moment_pass_rate": {
+   "mean": 1.0,
+   "min": 1.0,
+   "max": 1.0,
+   "range": 0.0
+  },
+  "combined": {
+   "mean": 1.0,
+   "min": 1.0,
+   "max": 1.0,
+   "range": 0.0
+  }
+ },
+ "run": {
+  "label": "trained_sft_step100",
+  "backend": "sampler",
+  "model": "kunalb123/run-cecf96ea92a048c1a5db1f5582de4425/step-100",
+  "tries": 3,
+  "temperature": 0.7,
+  "max_tokens": 2048,
+  "checked_hint": false,
+  "locked_sha256": "ec83fba94500bf1cb530441d852b719cb4313cb25b59f3b568e583a5f0624c61",
+  "usage": {
+   "prompt_tokens": 51846,
+   "cached_tokens": 0,
+   "completion_tokens": 900,
+   "calls": 33,
+   "cost_usd": 0.0
+  }
+ }
+}
