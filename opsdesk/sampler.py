@@ -63,8 +63,20 @@ class SamplerBackend:
             temperature=temperature,
             stop=self.renderer.get_stop_sequences(),
         )
-        fut = self.sampler.sample(prompt=prompt, num_samples=1, sampling_params=params)
-        res = fut.result() if hasattr(fut, "result") else fut
+        try:
+            fut = self.sampler.sample(prompt=prompt, num_samples=1, sampling_params=params)
+            res = fut.result() if hasattr(fut, "result") else fut
+        except Exception as exc:  # surface the server's error body
+            resp = getattr(exc, "response", None)
+            body = ""
+            if resp is not None:
+                try:
+                    body = resp.text[:1200]
+                except Exception:
+                    pass
+            raise RuntimeError(
+                f"sampler request failed: {type(exc).__name__}: {str(exc)[:300]} | body: {body}"
+            ) from exc
         out_tokens = list(res.sequences[0].tokens)
         msg, _termination = self.renderer.parse_response(out_tokens)
         out: dict = {"role": "assistant", "content": msg.get("content") or ""}
