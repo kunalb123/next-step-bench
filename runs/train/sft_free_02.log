@@ -44,3 +44,211 @@ Free tier run: lower rate limits and slower than paid; it can wait behind paid w
 ✓ Step 36/300 done in 1m 47s · loss 0.1064
 ✓ Step 37/300 done in 1m 31s · loss 0.1307
 ✓ Step 38/300 done in 1m 37s · loss 0.1298
+✓ Step 39/300 done in 1m 34s · loss 0.04971
+✓ Step 40/300 done in 6s · loss 0.2207
+✓ Step 41/300 done in 1m 50s · loss 0.1221
+✓ Step 42/300 done in 1m 27s · loss 0.2004
+✓ Step 43/300 done in 1m 54s · loss 0.1955
+✓ Step 44/300 done in 1m 33s · loss 0.1815
+✓ Step 45/300 done in 1m 26s · loss 0.2545
+✓ Step 46/300 done in 2m 15s · loss 0.1561
+✓ Step 47/300 done in 1m 26s · loss 0.237
+✓ Step 48/300 done in 1m 18s · loss 0.1165
+✓ Step 49/300 done in 22s · loss 0.1676
+✓ Step 50/300 done in 2m 51s · loss 0.1378
+[1h 18m] Saving checkpoint (step 50)
+✓ Saved a resumable checkpoint at step 50: kunalb123/run-cecf96ea92a048c1a5db1f5582de4425/step-50 (resume only; cannot be sampled)
+✓ Step 51/300 done in 1m 03s · loss 0.1363
+✓ Step 52/300 done in 6s · loss 0.2409
+✓ Step 53/300 done in 1m 16s · loss 0.1065
+✓ Step 54/300 done in 1m 07s · loss 0.1496
+✓ Step 55/300 done in 6s · loss 0.1577
+✓ Step 56/300 done in 1m 05s · loss 0.08264
+✓ Step 57/300 done in 13s · loss 0.1236
+✓ Step 58/300 done in 13s · loss 0.1397
+✓ Step 59/300 done in 7s · loss 0.1006
+✓ Step 60/300 done in 2m 05s · loss 0.1569
+✓ Step 61/300 done in 1m 23s · loss 0.2008
+✓ Step 62/300 done in 1m 20s · loss 0.1278
+✓ Step 63/300 done in 3m 30s · loss 0.1618
+✓ Step 64/300 done in 7s · loss 0.07852
+✓ Step 65/300 done in 8s · loss 0.1213
+✓ Step 66/300 done in 1m 52s · loss 0.09276
+✓ Step 67/300 done in 1m 13s · loss 0.2225
+✓ Step 68/300 done in 1m 33s · loss 0.1258
+✓ Step 69/300 done in 1m 33s · loss 0.05637
+✓ Step 70/300 done in 1m 21s · loss 0.1204
+✓ Step 71/300 done in 1m 09s · loss 0.1228
+✓ Step 72/300 done in 1m 41s · loss 0.107
+✓ Step 73/300 done in 8s · loss 0.1123
+✓ Step 74/300 done in 2m 02s · loss 0.1575
+✓ Step 75/300 done in 1m 35s · loss 0.1651
+✓ Step 76/300 done in 1m 00s · loss 0.4777
+✓ Step 77/300 done in 1m 23s · loss 0.2498
+✓ Step 78/300 done in 1m 04s · loss 0.1467
+✓ Step 79/300 done in 14s · loss 0.1872
+✓ Step 80/300 done in 7s · loss 0.1279
+✓ Step 81/300 done in 1m 10s · loss 0.08378
+✓ Step 82/300 done in 1m 16s · loss 0.1486
+✓ Step 83/300 done in 1m 38s · loss 0.1333
+✓ Step 84/300 done in 1m 32s · loss 0.133
+✓ Step 85/300 done in 1m 25s · loss 0.1313
+✓ Step 86/300 done in 1m 26s · loss 0.1097
+✓ Step 87/300 done in 14s · loss 0.0959
+✓ Step 88/300 done in 1m 30s · loss 0.2914
+✓ Step 89/300 done in 2m 05s · loss 0.1525
+✓ Step 90/300 done in 1m 29s · loss 0.09763
+✓ Step 91/300 done in 1m 26s · loss 0.1514
+✓ Step 92/300 done in 1m 18s · loss 0.1184
+✓ Step 93/300 done in 1m 18s · loss 0.1428
+✓ Step 94/300 done in 1m 22s · loss 0.1216
+✓ Step 95/300 done in 1m 12s · loss 0.1137
+✓ Step 96/300 done in 1m 24s · loss 0.1791
+✓ Step 97/300 done in 1m 12s · loss 0.1076
+✓ Step 98/300 done in 1m 16s · loss 0.09653
+✓ Step 99/300 done in 1m 32s · loss 0.2034
+✓ Step 100/300 done in 1m 03s · loss 0.1572
+[2h 20m] Saving checkpoint (step 100)
+✓ Saved a resumable checkpoint at step 100: kunalb123/run-cecf96ea92a048c1a5db1f5582de4425/step-100 (resume only; cannot be sampled)
+✓ Step 101/300 done in 13s · loss 0.06378
+✓ Step 102/300 done in 1m 10s · loss 0.06881
+✓ Step 103/300 done in 1m 34s · loss 0.1177
+✓ Step 104/300 done in 1m 11s · loss 0.05474
+✓ Step 105/300 done in 1m 09s · loss 0.196
+✓ Step 106/300 done in 1m 10s · loss 0.1319
+✓ Step 107/300 done in 1m 06s · loss 0.09903
+✓ Step 108/300 done in 1m 28s · loss 0.08167
+✓ Step 109/300 done in 1m 00s · loss 0.114
+✓ Step 110/300 done in 1m 18s · loss 0.1003
+✓ Step 111/300 done in 57s · loss 0.1849
+✓ Step 112/300 done in 1m 09s · loss 0.1035
+✓ Step 113/300 done in 1m 09s · loss 0.1817
+✓ Step 114/300 done in 53s · loss 0.09195
+✓ Step 115/300 done in 1m 04s · loss 0.09843
+✓ Step 116/300 done in 56s · loss 0.1103
+✓ Step 117/300 done in 57s · loss 0.1839
+✓ Step 118/300 done in 1m 23s · loss 0.08077
+✓ Step 119/300 done in 13s · loss 0.1553
+✓ Step 120/300 done in 14s · loss 0.1242
+✓ Step 121/300 done in 1m 08s · loss 0.1069
+✓ Step 122/300 done in 1m 05s · loss 0.1707
+✓ Step 123/300 done in 1m 04s · loss 0.1215
+✓ Step 124/300 done in 1m 14s · loss 0.0989
+✓ Step 125/300 done in 56s · loss 0.08275
+✓ Step 126/300 done in 40s · loss 0.09925
+✓ Step 127/300 done in 57s · loss 0.08838
+✓ Step 128/300 done in 47s · loss 0.1123
+✓ Step 129/300 done in 14s · loss 0.1281
+✓ Step 130/300 done in 7s · loss 0.2155
+✓ Step 131/300 done in 35s · loss 0.07554
+✓ Step 132/300 done in 56s · loss 0.1044
+✓ Step 133/300 done in 48s · loss 0.09075
+✓ Step 134/300 done in 1m 03s · loss 0.1311
+✓ Step 135/300 done in 1m 12s · loss 0.1099
+✓ Step 136/300 done in 57s · loss 0.1358
+✓ Step 137/300 done in 49s · loss 0.1288
+✓ Step 138/300 done in 54s · loss 0.1529
+✓ Step 139/300 done in 48s · loss 0.08176
+✓ Step 140/300 done in 1m 06s · loss 0.1187
+✓ Step 141/300 done in 49s · loss 0.07133
+✓ Step 142/300 done in 1m 09s · loss 0.1085
+✓ Step 143/300 done in 1m 28s · loss 0.206
+✓ Step 144/300 done in 1m 03s · loss 0.09321
+✓ Step 145/300 done in 1m 33s · loss 0.04774
+✓ Step 146/300 done in 1m 06s · loss 0.05836
+✓ Step 147/300 done in 1m 39s · loss 0.09072
+✓ Step 148/300 done in 55s · loss 0.08577
+✓ Step 149/300 done in 1m 14s · loss 0.1155
+✓ Step 150/300 done in 13s · loss 0.06453
+[3h 11m] Saving checkpoint (step 150)
+✓ Saved a resumable checkpoint at step 150: kunalb123/run-cecf96ea92a048c1a5db1f5582de4425/step-150 (resume only; cannot be sampled)
+✓ Step 151/300 done in 12s · loss 0.08807
+✓ Step 152/300 done in 1m 05s · loss 0.0969
+✓ Step 153/300 done in 1m 15s · loss 0.06918
+✓ Step 154/300 done in 1m 03s · loss 0.1491
+✓ Step 155/300 done in 57s · loss 0.08164
+✓ Step 156/300 done in 1m 24s · loss 0.1087
+✓ Step 157/300 done in 1m 00s · loss 0.1688
+✓ Step 158/300 done in 1m 05s · loss 0.07777
+✓ Step 159/300 done in 53s · loss 0.09554
+✓ Step 160/300 done in 14s · loss 0.08194
+✓ Step 161/300 done in 7s · loss 0.05449
+✓ Step 162/300 done in 52s · loss 0.1003
+✓ Step 163/300 done in 1m 08s · loss 0.09292
+✓ Step 164/300 done in 56s · loss 0.06821
+✓ Step 165/300 done in 50s · loss 0.09613
+✓ Step 166/300 done in 2m 32s · loss 0.09884
+✓ Step 167/300 done in 3m 15s · loss 0.1523
+✓ Step 168/300 done in 13s · loss 0.1968
+✓ Step 169/300 done in 4m 01s · loss 0.07173
+✓ Step 170/300 done in 7s · loss 0.1599
+✓ Step 171/300 done in 1m 26s · loss 0.1178
+✓ Step 172/300 done in 59s · loss 0.1239
+✓ Step 173/300 done in 1m 16s · loss 0.06585
+✓ Step 174/300 done in 54s · loss 0.1302
+✓ Step 175/300 done in 57s · loss 0.1452
+✓ Step 176/300 done in 1m 18s · loss 0.1018
+✓ Step 177/300 done in 1m 04s · loss 0.128
+✓ Step 178/300 done in 54s · loss 0.1019
+✓ Step 179/300 done in 1m 02s · loss 0.1581
+✓ Step 180/300 done in 15s · loss 0.09748
+✓ Step 181/300 done in 7s · loss 0.1668
+✓ Step 182/300 done in 57s · loss 0.2048
+✓ Step 183/300 done in 1m 05s · loss 0.07892
+✓ Step 184/300 done in 1m 11s · loss 0.1261
+✓ Step 185/300 done in 1m 25s · loss 0.05386
+✓ Step 186/300 done in 1m 30s · loss 0.132
+✓ Step 187/300 done in 1m 12s · loss 0.1158
+✓ Step 188/300 done in 1m 05s · loss 0.04986
+✓ Step 189/300 done in 1m 18s · loss 0.05501
+✓ Step 190/300 done in 14s · loss 0.1053
+✓ Step 191/300 done in 1m 12s · loss 0.1087
+✓ Step 192/300 done in 1m 22s · loss 0.08884
+✓ Step 193/300 done in 1m 06s · loss 0.08502
+✓ Step 194/300 done in 1m 19s · loss 0.1258
+✓ Step 195/300 done in 1m 23s · loss 0.09345
+✓ Step 196/300 done in 1m 43s · loss 0.07114
+✓ Step 197/300 done in 1m 31s · loss 0.0889
+✓ Step 198/300 done in 1m 04s · loss 0.08647
+✓ Step 199/300 done in 58s · loss 0.09938
+✓ Step 200/300 done in 14s · loss 0.1303
+[4h 07m] Saving checkpoint (step 200)
+✓ Saved a resumable checkpoint at step 200: kunalb123/run-cecf96ea92a048c1a5db1f5582de4425/step-200 (resume only; cannot be sampled)
+✓ Step 201/300 done in 12s · loss 0.105
+✓ Step 202/300 done in 58s · loss 0.112
+✓ Step 203/300 done in 1m 27s · loss 0.1089
+✓ Step 204/300 done in 1m 14s · loss 0.04415
+✓ Step 205/300 done in 1m 05s · loss 0.07354
+✓ Step 206/300 done in 1m 11s · loss 0.07138
+✓ Step 207/300 done in 53s · loss 0.04004
+✓ Step 208/300 done in 1m 05s · loss 0.08889
+✓ Step 209/300 done in 1m 42s · loss 0.0743
+✓ Step 210/300 done in 1m 32s · loss 0.03363
+✓ Step 211/300 done in 1m 07s · loss 0.07607
+✓ Step 212/300 done in 1m 08s · loss 0.06902
+✓ Step 213/300 done in 1m 09s · loss 0.09774
+✓ Step 214/300 done in 1m 17s · loss 0.06449
+✓ Step 215/300 done in 6s · loss 0.07296
+✓ Step 216/300 done in 1m 11s · loss 0.06216
+✓ Step 217/300 done in 1m 05s · loss 0.05793
+✓ Step 218/300 done in 1m 25s · loss 0.08972
+✓ Step 219/300 done in 1m 05s · loss 0.1548
+✓ Step 220/300 done in 1m 30s · loss 0.04814
+✓ Step 221/300 done in 7s · loss 0.08842
+✓ Step 222/300 done in 1m 23s · loss 0.08873
+✓ Step 223/300 done in 6s · loss 0.07513
+✓ Step 224/300 done in 1m 24s · loss 0.05642
+✓ Step 225/300 done in 13s · loss 0.08754
+✓ Step 226/300 done in 7s · loss 0.1319
+✓ Step 227/300 done in 1m 37s · loss 0.1023
+✓ Step 228/300 done in 1m 08s · loss 0.0971
+✓ Step 229/300 done in 1m 19s · loss 0.1037
+✓ Step 230/300 done in 1m 21s · loss 0.1146
+✓ Step 231/300 done in 1m 28s · loss 0.0852
+✓ Step 232/300 done in 1m 05s · loss 0.07842
+✓ Step 233/300 done in 52s · loss 0.06008
+✓ Step 234/300 done in 2m 00s · loss 0.0912
+✓ Step 235/300 done in 1m 09s · loss 0.1167
+✓ Step 236/300 done in 1m 00s · loss 0.07261
+✓ Step 237/300 done in 1m 06s · loss 0.09151
+✓ Step 238/300 done in 1m 19s · loss 0.1802

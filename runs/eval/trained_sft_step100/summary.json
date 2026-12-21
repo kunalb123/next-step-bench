@@ -1,60 +1,125 @@
 {
- "attempts": 33,
- "items": 11,
+ "attempts": 195,
+ "items": 65,
  "moments": {
-  "items": 11,
-  "pass_rate": 1.0,
+  "items": 50,
+  "pass_rate": 0.9467,
   "per_kind": {
-   "no_tool": {
-    "n": 18,
+   "next_place": {
+    "n": 30,
     "pass_rate": 1.0
    },
+   "no_tool": {
+    "n": 30,
+    "pass_rate": 1.0
+   },
+   "right_place": {
+    "n": 30,
+    "pass_rate": 1.0
+   },
+   "stop": {
+    "n": 30,
+    "pass_rate": 0.7333
+   },
    "take_fact": {
-    "n": 15,
+    "n": 30,
     "pass_rate": 1.0
    }
   }
  },
  "tasks": {
-  "items": 0,
-  "mean_score": null,
-  "full_pass_rate": null,
-  "per_check_pass_rate": {},
-  "per_template": {}
+  "items": 15,
+  "mean_score": 0.9333,
+  "full_pass_rate": 0.7778,
+  "per_check_pass_rate": {
+   "outcome": 0.9333,
+   "coverage": 0.9111,
+   "order": 0.9333,
+   "efficiency": 0.9333,
+   "stopping": 0.9556
+  },
+  "per_template": {
+   "conference_vs_offsite": {
+    "n": 6,
+    "mean_score": 1.0
+   },
+   "inbox_to_ticket": {
+    "n": 6,
+    "mean_score": 0.8
+   },
+   "late_order_event": {
+    "n": 6,
+    "mean_score": 0.7333
+   },
+   "oncall_handoff": {
+    "n": 3,
+    "mean_score": 1.0
+   },
+   "order_status_email": {
+    "n": 3,
+    "mean_score": 1.0
+   },
+   "outage_tickets_oncall": {
+    "n": 6,
+    "mean_score": 0.9667
+   },
+   "policy_quote": {
+    "n": 3,
+    "mean_score": 1.0
+   },
+   "refund_followup": {
+    "n": 3,
+    "mean_score": 1.0
+   },
+   "renewal_reminder": {
+    "n": 6,
+    "mean_score": 1.0
+   },
+   "ticket_triage": {
+    "n": 3,
+    "mean_score": 1.0
+   }
+  }
  },
  "per_try": {
   "try0": {
-   "moment_pass_rate": 1.0,
-   "task_mean_score": null,
-   "combined": 1.0
+   "moment_pass_rate": 0.94,
+   "task_mean_score": 0.9333,
+   "combined": 0.9385
   },
   "try1": {
-   "moment_pass_rate": 1.0,
-   "task_mean_score": null,
-   "combined": 1.0
+   "moment_pass_rate": 0.94,
+   "task_mean_score": 0.9333,
+   "combined": 0.9385
   },
   "try2": {
-   "moment_pass_rate": 1.0,
-   "task_mean_score": null,
-   "combined": 1.0
+   "moment_pass_rate": 0.96,
+   "task_mean_score": 0.9333,
+   "combined": 0.9538
   }
  },
  "spread": {
-  "moment_mean_within_item_range": 0.0,
-  "task_mean_within_item_range": null
+  "moment_mean_within_item_range": 0.04,
+  "task_mean_within_item_range": 0.04
  },
  "across_tries": {
   "moment_pass_rate": {
-   "mean": 1.0,
-   "min": 1.0,
-   "max": 1.0,
+   "mean": 0.9467,
+   "min": 0.94,
+   "max": 0.96,
+   "range": 0.02
+  },
+  "task_mean_score": {
+   "mean": 0.9333,
+   "min": 0.9333,
+   "max": 0.9333,
    "range": 0.0
   },
   "combined": {
-   "mean": 1.0,
-   "min": 1.0,
-   "max": 1.0,
-   "range": 0.0
+   "mean": 0.9436,
+   "min": 0.9385,
+   "max": 0.9538,
+   "range": 0.0153
   }
  },
  "run": {
@@ -67,10 +132,10 @@
   "checked_hint": false,
   "locked_sha256": "ec83fba94500bf1cb530441d852b719cb4313cb25b59f3b568e583a5f0624c61",
   "usage": {
-   "prompt_tokens": 51846,
+   "prompt_tokens": 515807,
    "cached_tokens": 0,
-   "completion_tokens": 900,
-   "calls": 33,
+   "completion_tokens": 14543,
+   "calls": 297,
    "cost_usd": 0.0
   }
  }
