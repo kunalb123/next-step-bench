@@ -1,4 +1,4 @@
-# OpsDesk — teaching a model which tool to use and when to stop
+# Next-Step Bench — teaching a model which tool to use and when to stop
 
 A small, fully code-scored test of tool-use judgment over a made-up operations desk, and a LoRA fine-tune trained on teacher traces to improve it.
 
@@ -18,7 +18,7 @@ Everything is scored by deterministic Python. No model judges anything. The lock
 
 ## 3. The operations desk and its tools
 
-`opsdesk/worlds.py` generates self-contained worlds: customers, orders, shipments, tickets, inbox messages, calendar events, and small recorded web pages (help-centre articles, status pages, a vendor site). Train and test worlds draw from **disjoint name pools** (companies, people, customers, products, domains, event names) and **disjoint date ranges**. Every name, company and date is invented.
+We call this made-up operations desk **OpsDesk**; its code lives in `opsdesk/`. `opsdesk/worlds.py` generates self-contained worlds: customers, orders, shipments, tickets, inbox messages, calendar events, and small recorded web pages (help-centre articles, status pages, a vendor site). Train and test worlds draw from **disjoint name pools** (companies, people, customers, products, domains, event names) and **disjoint date ranges**. Every name, company and date is invented.
 
 Fourteen tools (`opsdesk/world.py`): `search_orders`, `get_order`, `get_shipping_status`, `search_tickets`, `get_ticket`, `search_inbox`, `get_inbox_message`, `list_calendar`, `search_calendar`, `web_search`, `fetch_page`, `create_calendar_event`, `update_ticket`, `send_email`. Each is a plain Python function over a copy of the world dict; calling one appends to `state.log`. Nothing in `opsdesk/world.py` talks to a model or the network.
 

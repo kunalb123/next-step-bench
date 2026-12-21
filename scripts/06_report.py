@@ -46,7 +46,7 @@ def fmt(x, nd=4):
 
 
 def main():
-    out = ["# OpsDesk results (generated from runs/eval/*/summary.json by scripts/06_report.py)", ""]
+    out = ["# Next-Step Bench — results breakdown (generated from runs/eval/*/summary.json by scripts/06_report.py)", ""]
     rows, kind_rows, check_rows, tmpl_rows, usage_rows = [], [], [], [], []
     for label, name in LABELS:
         p = os.path.join(EVAL, label, "summary.json")

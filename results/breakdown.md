@@ -1,4 +1,4 @@
-# OpsDesk results (generated from runs/eval/*/summary.json by scripts/06_report.py)
+# Next-Step Bench — results breakdown (generated from runs/eval/*/summary.json by scripts/06_report.py)
 
 ## Overall
 
