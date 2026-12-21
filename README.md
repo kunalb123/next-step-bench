@@ -228,7 +228,7 @@ Measured (`runs/eval/untrained_flash*/summary.json`): tasks mean 0.8711 → 0.89
 The trained-eval usage files accumulate across resumed runs (failed attempts wrote no usage), so the rows above are the full totals for 195 attempts each. Total list price of all logged inference runs: **$2.87** (the hosted-API rows total $2.8687, plus a $0.0014 two-item smoke eval run from the fresh-clone test); the two trained-checkpoint evals add 1,159,531 prompt and 32,270 completion tokens at $0.
 
 **What was actually billed** — checked against the Fireworks billing usage API on 2026-12-20 (UTC):
-- **Nexus account** (`bhandarkar-ku-xi50a5`, inference key): `glm-5p3`, `glm-5p3-flash` and `kimi-k3p1-pro` all show `costNanoUsd: 0` — every inference run, including both ceiling runs, counted against Nexus included usage, not a separate bill.
+- **Nexus account** (the Nexus inference key): `glm-5p3`, `glm-5p3-flash` and `kimi-k3p1-pro` all show `costNanoUsd: 0` — every inference run, including both ceiling runs, counted against Nexus included usage, not a separate bill.
 - **Platform account** (`kunalb123`, training key): the 18 teacher T4 re-runs ($0.0997 list) also show `costNanoUsd: 0`; serverless training shows 462,263 training tokens for session `ts-791cda304ecb47069a670dc67da35c82` (plus 55,844 from an aborted first attempt) with `costNanoUsd: 0` — the free tier.
 - Billed to date: **$0.00**; the $9 of platform credits is untouched. No dedicated GPUs were rented.
 
@@ -243,6 +243,7 @@ The trained-eval usage files accumulate across resumed runs (failed attempts wro
 
 ## 10. Teacher model and licence; credits
 
+- **Code licence**: MIT (`LICENSE`).
 - **Teacher and base models**: GLM 5.3 (`zai-org/GLM-5.3`) is under Z.AI's permissive MIT-style licence (© 2026 Z.AI); GLM 5.3 Flash (`zai-org/GLM-5.3-Flash`) is MIT. Neither restricts using outputs to train other models (GLM 5.3 adds a security-review clause aimed at large MaaS operators, not at use of outputs). Checked 2026-12-20 on Hugging Face.
 - **Libraries**: `fireworks-ai` 1.2.46, `openai` 3.74.1, `httpx` 0.29.0, `pydantic` 2.12.5, `transformers` 5.13.0, `tokenizers` 0.22.2, `huggingface-hub` 1.33.0, `torch` 2.16.0 (all pinned in `requirements.txt`); `Pillow` for the chart. No other third-party code.
 - **Cookbook**: `fw-ai-external/cookbook` commit `31ac78c` (`training` package 2026.12.18.1), used for serverless SFT and the sampler's chat renderer.

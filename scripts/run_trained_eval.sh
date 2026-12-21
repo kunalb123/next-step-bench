@@ -7,7 +7,7 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 PY="$ROOT/.venv/bin/python"
-[ -x "$PY" ] || PY="/Users/kunalbhandarkar/projects/fireworks-hackathon/.venv/bin/python"
+[ -x "$PY" ] || { echo "no .venv in repo root; run: python3 -m venv .venv && .venv/bin/pip install -r requirements.txt" >&2; exit 1; }
 RUN_ID="${1:?usage: run_trained_eval.sh <run_id> <step> [label]}"
 STEP="${2:?usage: run_trained_eval.sh <run_id> <step> [label]}"
 LABEL="${3:-trained_sft}"

@@ -16,10 +16,9 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 RUN_NAME="${RUN_NAME:-sft_free_02}"
 CUTOFF="${CUTOFF:-18:30}"
 STEPS="${STEPS:-50 100}"
-OLD_ROOT="/Users/kunalbhandarkar/projects/fireworks-hackathon"
 WATCH_LOG="$ROOT/runs/train/watch_checkpoints.log"
 PY="$ROOT/.venv/bin/python"
-[ -x "$PY" ] || PY="$OLD_ROOT/.venv/bin/python"
+[ -x "$PY" ] || { echo "no .venv in repo root; run: python3 -m venv .venv && .venv/bin/pip install -r requirements.txt" >&2; exit 1; }
 
 if [ "${1:-}" != "fg" ]; then
   mkdir -p "$ROOT/runs/train"
@@ -35,10 +34,7 @@ past_cutoff() { [ "$(date '+%H:%M')" \> "$CUTOFF" ] || [ "$(date '+%H:%M')" = "$
 cd "$ROOT"
 set -a; source .env; set +a
 
-# The live training process writes into the directory it was launched from.
 PROG="$ROOT/runs/train/$RUN_NAME/progress.jsonl"
-LIVE="$OLD_ROOT/runs/train/$RUN_NAME/progress.jsonl"
-if [ -f "$LIVE" ] && { [ ! -f "$PROG" ] || [ "$LIVE" -nt "$PROG" ]; }; then PROG="$LIVE"; fi
 log "watcher started; progress file: $PROG"
 
 # pe <event> [step] -> exit 0 if the event (optionally for that step) is in the progress file

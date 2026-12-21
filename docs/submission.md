@@ -2,9 +2,9 @@
 
 Everything here is copy-paste ready; numbers match `README.md` §7 and `results/RESULTS.md` (generated from `runs/eval/*/summary.json`).
 
-## 180-character overview (177 characters)
+## 180-character overview (162 characters)
 
-A code-scored benchmark of tool-use judgment over a fake ops desk. Free LoRA SFT on GLM 5.3 Flash lifts the locked-test task score 0.871 to 0.933 and stop accuracy 0.60 to 0.73.
+A code-scored benchmark of tool-use judgment on a fake ops desk. Free LoRA SFT lifts GLM 5.3 Flash's task score 0.871→0.933, past its own GLM 5.3 teacher (0.898).
 
 ## Repository
 
@@ -20,7 +20,7 @@ A code-scored benchmark of tool-use judgment over a fake ops desk. Free LoRA SFT
 
 ## Nexus
 
-- Nexus account ID: `bhandarkar-ku-xi50a5` (inference key; all hosted model calls ran through it).
+- Nexus inference key: all hosted model calls ran through it. (The Nexus account ID goes only in the private submission form, not in the repo.)
 - Screenshots to attach: Nexus **Usage** page (shows the runs against included usage) and **Savings** page. (Owner to capture — cannot be generated from the repo.)
 
 ## Social profiles
