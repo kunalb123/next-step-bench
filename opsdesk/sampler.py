@@ -7,12 +7,70 @@ session is open. Only the training (platform) API key is used here.
 """
 from __future__ import annotations
 
+import glob
 import os
+import re
+import sys
+import time
+from pathlib import Path
 
 from .agent import Usage
 from .world import OPENAI_TOOLS
 
 SERVERLESS_URL = "https://api.fireworks.ai/training/v1/serverless"
+
+_STORED_RE = re.compile(
+    r"Sampler server-stored name '([^']+)' differs from caller name '([^']+)'"
+)
+
+
+def _candidate_train_logs() -> list[str]:
+    """Training logs that may record sampler checkpoint names."""
+    env = os.environ.get("OPSDESK_TRAIN_LOG")
+    paths: list[str] = [env] if env else []
+    roots = [Path(__file__).resolve().parents[1], Path.cwd()]
+    for root in roots:
+        for base in (root, root.parent):
+            paths.extend(sorted(glob.glob(str(base / "runs" / "train" / "*" / "train.log"))))
+    seen: list[str] = []
+    for p in paths:
+        if p and p not in seen and os.path.isfile(p):
+            seen.append(p)
+    return seen
+
+
+def resolve_sampler_checkpoint(model_path: str, wait_s: float = 120.0) -> str:
+    """Map ``<account>/<run_id>/<caller name>`` to the name the service stored.
+
+    The serverless trainer exports a sampler checkpoint under a server-qualified
+    name (``<run_id>-<caller name>-<suffix>``) and logs the mapping; the
+    sampling gateway only knows the stored name. Refs that are already stored
+    names (anything other than a bare ``step-<N>``) pass through unchanged.
+    Waits up to ``wait_s`` for the log line, because it is written just after
+    the ``checkpoint_saved`` event that triggers an eval.
+    """
+    parts = model_path.strip("/").split("/")
+    if len(parts) != 3 or not re.fullmatch(r"step-\d+", parts[2]):
+        return model_path
+    caller = parts[2]
+    deadline = time.time() + wait_s
+    while True:
+        for path in _candidate_train_logs():
+            try:
+                text = Path(path).read_text(errors="replace")
+            except OSError:
+                continue
+            for stored, name in _STORED_RE.findall(text):
+                if name == caller and stored.startswith(parts[1] + "-"):
+                    return f"{parts[0]}/{parts[1]}/{stored}"
+        if time.time() >= deadline:
+            print(
+                f"warning: no stored sampler name for {model_path!r} found in training logs; "
+                "using the ref as given",
+                file=sys.stderr,
+            )
+            return model_path
+        time.sleep(2.0)
 
 
 class SamplerBackend:
@@ -32,7 +90,8 @@ class SamplerBackend:
         from training.renderer import get_renderer
         from training.renderer._tokenizer_utils import get_tokenizer
 
-        self.model_path = model_path
+        self.requested_path = model_path
+        self.model_path = resolve_sampler_checkpoint(model_path)
         self.max_tokens = max_tokens
         self.api_key = api_key or os.environ["FIREWORKS_PLATFORM_API_KEY"]
         self.url = base_url
@@ -40,7 +99,7 @@ class SamplerBackend:
         self.service = FiretitanServiceClient(api_key=self.api_key, base_url=self.url, _skip_session=True)
         self.tokenizer = get_tokenizer(tokenizer_model, renderer_name=renderer_name)
         self.renderer = get_renderer(renderer_name, self.tokenizer)
-        model_name, training_run = self.service._standalone_checkpoint_sampling_model_name(model_path)
+        model_name, training_run = self.service._standalone_checkpoint_sampling_model_name(self.model_path)
         self.service._bind_standalone_sampler_route(self.url, training_run=training_run)
         self.sampler = FiretitanSamplingClient.create(
             inference_url=self.url,
