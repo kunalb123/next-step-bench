@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""One command: read the saved eval traces and write results/RESULTS.md + results/chart.png.
+"""One command: read the saved eval traces and write results/RESULTS.md + results/chart.png
+(+ results/video_chart.png, a 16:9 whole-task-score bar chart for the demo video).
 
     python scripts/07_results.py
 
@@ -161,14 +162,24 @@ def draw_chart(data: dict, path: Path) -> None:
     from PIL import Image, ImageDraw
 
     S = 2  # supersample for crisp text
-    W, H = 1500 * S, 1180 * S
-    img = Image.new("RGB", (W, H), SURFACE)
-    dr = ImageDraw.Draw(img)
+    W = 1500 * S
     f_title, f_sub = _font(30 * S, True), _font(17 * S)
     f_h, f_lab, f_leg = _font(19 * S, True), _font(15 * S), _font(15 * S)
 
     present = [(n, l, s) for n, l, s in ROWS if data[l]["status"] == "ok"]
     pending = [n for n, l, _ in ROWS if data[l]["status"] != "ok"]
+
+    # Figure height from the actual content: title + legend, then both panels
+    # (n bars per group + gap, per column + gap), plus footer room.
+    bar_h, gap = 9 * S, 2 * S
+    group_h = max(1, len(present)) * (bar_h + gap)
+    group_gap = 34 * S
+    panels_n_cols = [len(MOMENT_KINDS), 1 + len(CHECKS)]
+    content_h = (160 * S + 34 * S) + sum(ncols * (group_h + group_gap) + 26 * S for ncols in panels_n_cols)
+    H = content_h + 80 * S
+
+    img = Image.new("RGB", (W, H), SURFACE)
+    dr = ImageDraw.Draw(img)
 
     dr.text((50 * S, 30 * S), "Locked test: single decisions and multi-step tasks",
             font=f_title, fill=TEXT1)
@@ -197,11 +208,6 @@ def draw_chart(data: dict, path: Path) -> None:
     for pi, (ptitle, cols) in enumerate(panels):
         dr.text((50 * S, top), ptitle, font=f_h, fill=TEXT1)
         top += 34 * S
-        n = max(1, len(present))
-        bar_h = 9 * S
-        gap = 2 * S
-        group_h = n * (bar_h + gap)
-        group_gap = 34 * S
         panel_h = len(cols) * (group_h + group_gap)
         # grid + x labels
         for g in range(6):
@@ -238,6 +244,85 @@ def draw_chart(data: dict, path: Path) -> None:
     img.save(path)
 
 
+# ---------------------------------------------------------------- video chart (PIL)
+VIDEO_BARS = [  # (bar label, eval label, trained here?)
+    ("Trained SFT, step 100", "trained_sft_step100", True),
+    ("Trained SFT, step 50", "trained_sft_step50", True),
+    ("GLM 5.3 (teacher)", "ceiling_glm53", False),
+    ("Untrained GLM 5.3 Flash", "untrained_flash", False),
+    ("Kimi K3.1 Pro", "ceiling_kimi", False),
+]
+VIDEO_ACCENT = "#1a6fe0"   # trained bars
+VIDEO_GREY = "#b9bec6"     # every other bar
+
+
+def draw_video_chart(data: dict, path: Path) -> None:
+    """16:9 chart for the demo video: whole-task score only, sorted high to low."""
+    from PIL import Image, ImageDraw
+
+    W0, H0 = 1920, 1080
+    S = 2  # supersample for crisp text
+    W, H = W0 * S, H0 * S
+    img = Image.new("RGB", (W, H), SURFACE)
+    dr = ImageDraw.Draw(img)
+    f_sub, f_lab, f_val = _font(28 * S), _font(34 * S, True), _font(40 * S, True)
+    f_axis, f_foot = _font(26 * S), _font(22 * S)
+
+    title = "Trained small model beats its own teacher on whole tasks"
+    size = 58
+    f_title = _font(size * S, True)
+    while dr.textlength(title, font=f_title) > W - 160 * S and size > 36:
+        size -= 2
+        f_title = _font(size * S, True)
+    dr.text((80 * S, 44 * S), title, font=f_title, fill=TEXT1)
+    dr.text((80 * S, 132 * S),
+            "Whole-task score on the locked test · 15 multi-step tasks · average of 3 tries · "
+            "whisker = max−min across tries · blue = trained here",
+            font=f_sub, fill=TEXT2)
+
+    rows = []
+    for name, label, trained in VIDEO_BARS:
+        d = data[label]
+        if d["status"] != "ok":
+            continue
+        vals = d["tries"][("task_score", None)]
+        mean, _spread = avg_spread(vals)
+        rows.append((name, trained, mean, min(vals), max(vals)))
+    rows.sort(key=lambda r: -r[2])  # high to low
+
+    left, right = 600 * S, 1620 * S
+    top, bar_h, row_gap = 240 * S, 86 * S, 58 * S
+    plot_bottom = top + max(1, len(rows)) * (bar_h + row_gap) - row_gap
+
+    for g in range(6):
+        v = g / 5
+        x = left + (right - left) * v
+        dr.line([x, top - 16 * S, x, plot_bottom + 10 * S], fill=GRID, width=2 * S)
+        lab = f"{v:.1f}"
+        dr.text((x - dr.textlength(lab, font=f_axis) / 2, plot_bottom + 20 * S), lab, font=f_axis, fill=TEXT2)
+
+    for i, (name, trained, mean, lo_v, hi_v) in enumerate(rows):
+        y = top + i * (bar_h + row_gap)
+        mid = y + bar_h / 2
+        x_end = left + (right - left) * mean
+        dr.rounded_rectangle([left, y, max(left + 4 * S, x_end), y + bar_h], radius=8 * S,
+                             fill=VIDEO_ACCENT if trained else VIDEO_GREY)
+        dr.text((left - 24 * S, mid), name, font=f_lab, fill=TEXT1, anchor="rm")
+        lo, hi = left + (right - left) * lo_v, left + (right - left) * hi_v
+        cap = 22 * S
+        dr.line([lo, mid, hi, mid], fill=TEXT1, width=4 * S)
+        for xx in (lo, hi):
+            dr.line([xx, mid - cap, xx, mid + cap], fill=TEXT1, width=4 * S)
+        dr.text((max(x_end, hi) + 22 * S, mid), f"{mean:.3f}", font=f_val, fill=TEXT1, anchor="lm")
+
+    dr.text((80 * S, H - 56 * S),
+            "Source: runs/eval/*/traces (saved runs) · results/RESULTS.md · trained = free LoRA SFT on GLM 5.3 Flash",
+            font=f_foot, fill=TEXT2)
+    img = img.resize((W0, H0), Image.LANCZOS)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    img.save(path)
+
+
 def embed_in_readme(md: str) -> bool:
     """Copy RESULTS.md into README.md between the RESULTS markers (headings demoted one level)."""
     readme = ROOT / "README.md"
@@ -260,9 +345,10 @@ def main() -> int:
     md = write_markdown(data)
     (OUT_DIR / "RESULTS.md").write_text(md)
     draw_chart(data, OUT_DIR / "chart.png")
+    draw_video_chart(data, OUT_DIR / "video_chart.png")
     embedded = embed_in_readme(md)
     print(md)
-    print(f"wrote {OUT_DIR / 'RESULTS.md'} and {OUT_DIR / 'chart.png'}"
+    print(f"wrote {OUT_DIR / 'RESULTS.md'}, {OUT_DIR / 'chart.png'} and {OUT_DIR / 'video_chart.png'}"
           + (" and embedded the tables in README.md" if embedded else ""))
     return 0
 
