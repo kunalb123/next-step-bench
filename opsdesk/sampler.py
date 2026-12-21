@@ -190,6 +190,30 @@ def candidate_model_names(model_path: str, api_key: str | None = None) -> list[t
     return out
 
 
+def _content_text(content) -> str:
+    """Plain answer text from a renderer message ``content``.
+
+    When the reply contains a ``<think>`` block the renderer splits content
+    into parts (``{"type": "text", "text": ...}`` and
+    ``{"type": "thinking", "thinking": ...}``); scoring wants the visible text
+    only, matching what hosted-API backends return.
+    """
+    if content is None:
+        return ""
+    if isinstance(content, str):
+        return content
+    if isinstance(content, list):
+        chunks: list[str] = []
+        for part in content:
+            if isinstance(part, dict):
+                if part.get("type") == "text":
+                    chunks.append(part.get("text") or "")
+            elif getattr(part, "type", None) == "text":
+                chunks.append(getattr(part, "text", "") or "")
+        return "".join(chunks)
+    return str(content)
+
+
 class SamplerBackend:
     kind = "sampler"
 
@@ -282,7 +306,7 @@ class SamplerBackend:
                 ) from exc
         out_tokens = list(res.sequences[0].tokens)
         msg, _termination = self.renderer.parse_response(out_tokens)
-        out: dict = {"role": "assistant", "content": msg.get("content") or ""}
+        out: dict = {"role": "assistant", "content": _content_text(msg.get("content"))}
         tcs = msg.get("tool_calls") or []
         if tcs:
             out["tool_calls"] = []

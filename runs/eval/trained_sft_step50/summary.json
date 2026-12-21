@@ -1,0 +1,134 @@
+{
+ "attempts": 142,
+ "items": 49,
+ "moments": {
+  "items": 36,
+  "pass_rate": 0.8932,
+  "per_kind": {
+   "next_place": {
+    "n": 30,
+    "pass_rate": 0.9667
+   },
+   "no_tool": {
+    "n": 18,
+    "pass_rate": 1.0
+   },
+   "right_place": {
+    "n": 30,
+    "pass_rate": 1.0
+   },
+   "stop": {
+    "n": 10,
+    "pass_rate": 0.0
+   },
+   "take_fact": {
+    "n": 15,
+    "pass_rate": 1.0
+   }
+  }
+ },
+ "tasks": {
+  "items": 13,
+  "mean_score": 0.9179,
+  "full_pass_rate": 0.7436,
+  "per_check_pass_rate": {
+   "outcome": 0.9744,
+   "coverage": 0.8718,
+   "order": 0.8974,
+   "efficiency": 0.8718,
+   "stopping": 0.9744
+  },
+  "per_template": {
+   "conference_vs_offsite": {
+    "n": 6,
+    "mean_score": 1.0
+   },
+   "inbox_to_ticket": {
+    "n": 6,
+    "mean_score": 0.7333
+   },
+   "late_order_event": {
+    "n": 6,
+    "mean_score": 0.8333
+   },
+   "oncall_handoff": {
+    "n": 3,
+    "mean_score": 1.0
+   },
+   "order_status_email": {
+    "n": 3,
+    "mean_score": 1.0
+   },
+   "outage_tickets_oncall": {
+    "n": 6,
+    "mean_score": 0.9667
+   },
+   "renewal_reminder": {
+    "n": 6,
+    "mean_score": 1.0
+   },
+   "ticket_triage": {
+    "n": 3,
+    "mean_score": 0.8667
+   }
+  }
+ },
+ "per_try": {
+  "try0": {
+   "moment_pass_rate": 0.8824,
+   "task_mean_score": 0.9077,
+   "combined": 0.8894
+  },
+  "try1": {
+   "moment_pass_rate": 0.8857,
+   "task_mean_score": 0.9231,
+   "combined": 0.8958
+  },
+  "try2": {
+   "moment_pass_rate": 0.9118,
+   "task_mean_score": 0.9231,
+   "combined": 0.9149
+  }
+ },
+ "spread": {
+  "moment_mean_within_item_range": 0.0294,
+  "task_mean_within_item_range": 0.1077
+ },
+ "across_tries": {
+  "moment_pass_rate": {
+   "mean": 0.8933,
+   "min": 0.8824,
+   "max": 0.9118,
+   "range": 0.0294
+  },
+  "task_mean_score": {
+   "mean": 0.918,
+   "min": 0.9077,
+   "max": 0.9231,
+   "range": 0.0154
+  },
+  "combined": {
+   "mean": 0.9,
+   "min": 0.8894,
+   "max": 0.9149,
+   "range": 0.0255
+  }
+ },
+ "run": {
+  "label": "trained_sft_step50",
+  "backend": "sampler",
+  "model": "kunalb123/run-cecf96ea92a048c1a5db1f5582de4425/step-50",
+  "tries": 3,
+  "temperature": 0.7,
+  "max_tokens": 2048,
+  "checked_hint": false,
+  "locked_sha256": "ec83fba94500bf1cb530441d852b719cb4313cb25b59f3b568e583a5f0624c61",
+  "usage": {
+   "prompt_tokens": 475532,
+   "cached_tokens": 0,
+   "completion_tokens": 12802,
+   "calls": 275,
+   "cost_usd": 0.0
+  }
+ }
+}
