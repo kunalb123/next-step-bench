@@ -161,9 +161,9 @@ def candidate_model_names(model_path: str, api_key: str | None = None) -> list[t
     A non-None ``training_run`` means the standalone sampler route must be
     bound for that run before sampling. The gateway accepts a session-scoped
     checkpoint path ``accounts/<a>/trainingSessions/<ts>/checkpoints/<a>/<run>/<name>``
-    or a standalone ``accounts/<a>/trainingSamplers/checkpoints/<a>/<run>/<name>``;
-    which of the saved label or the stored name it expects as ``<name>`` is
-    not documented, so both are tried (the backend falls through on a 400).
+    or a standalone ``accounts/<a>/trainingSamplers/checkpoints/<a>/<run>/<name>``,
+    where ``<name>`` is ``<label>-<session suffix>``. The other spellings are
+    kept as fallbacks (the backend falls through on a 400).
     """
     ref = model_path.strip().strip("/")
     if ref.startswith("accounts/") and ("/trainingSessions/" in ref or "/trainingSamplers/" in ref):
@@ -172,7 +172,13 @@ def candidate_model_names(model_path: str, api_key: str | None = None) -> list[t
     if not info:
         return [(model_path, None)]
     a, run, label, session, stored = info["account"], info["run_id"], info["label"], info["session"], info["stored"]
-    names = [label] + ([stored] if stored and stored != label else [])
+    # The gateway resolves <account>/<run_id>/<name> against the stored
+    # checkpoint row <run_id>-<name>-<suffix>, i.e. <name> is the label with
+    # the session suffix but without the run-id prefix (verified against the
+    # live gateway: 200 for "step-100-28264067", 400 for "step-100" and for
+    # the full stored name).
+    short = stored[len(run) + 1:] if stored.startswith(run + "-") else ""
+    names = [n for n in dict.fromkeys([short, label, stored]) if n]
     out: list[tuple[str, str | None]] = []
     for name in names:
         out.append((f"{session}/checkpoints/{a}/{run}/{name}", None))
